@@ -36,7 +36,7 @@ import com.squareup.moshi.JsonClass
 data class CreateServiceLimitRequestDto (
 
     @Json(name = "scope")
-    val scope: ServiceLimitScope? = null,
+    val scope: ServiceLimitScope,
 
     @Json(name = "userId")
     val userId: java.util.UUID? = null,

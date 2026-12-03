@@ -16,6 +16,7 @@
 
 package onlyoffice.docspace.api.sdk.models
 
+import onlyoffice.docspace.api.sdk.models.ApiDateTime
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -23,7 +24,7 @@ import com.squareup.moshi.JsonClass
 /**
  * Represents information about the transaction applied to an account.
  *
- * @param date The date and time when the credit transaction occurred.
+ * @param date The date and time when the credit transaction occurred. It carries its own offset.
  * @param currency The three-character ISO 4217 currency symbol.
  * @param amount The amount in the specified currency.
  */
@@ -32,7 +33,7 @@ import com.squareup.moshi.JsonClass
 data class TransactionInfoDto (
 
     @Json(name = "date")
-    val date: java.time.OffsetDateTime? = null,
+    val date: ApiDateTime? = null,
 
     @Json(name = "currency")
     val currency: kotlin.String? = null,

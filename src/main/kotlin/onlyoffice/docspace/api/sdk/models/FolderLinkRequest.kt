@@ -18,6 +18,7 @@ package onlyoffice.docspace.api.sdk.models
 
 import onlyoffice.docspace.api.sdk.models.ApiDateTime
 import onlyoffice.docspace.api.sdk.models.FileShare
+import onlyoffice.docspace.api.sdk.models.LinkSecretWrapRequest
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -30,6 +31,11 @@ import com.squareup.moshi.JsonClass
  * @param expirationDate The moment the link stops working, sent as an ISO-8601 stamp. A moment that lies in the past is ignored,  and leaving the field out gives the link no expiry.
  * @param title The name the link is listed under for the people who manage the folder; a visitor following it never sees the  name.
  * @param password The secret a visitor has to enter before the link opens. Leave it out for a link that opens without one; the  secret itself is never given back, only the fact that one is set.
+ * @param linkPublicKey For an item of a private room: the public X25519 key of the link, made by the creator's browser, as base64 of  32 bytes.
+ * @param linkPrivateKeyEnc For an item of a private room: the private key of the link, sealed by the creator's browser under the secret that  stays after `#` in the link's address, and with the password when the link has one.
+ * @param linkProofHash For an item of a private room: SHA-256 of the proof value derived from the link's secret, as base64 of 32 bytes.
+ * @param passwordRequired For an item of a private room: whether a visitor has to type a password, which never reaches the server.
+ * @param linkSecretWraps For an item of a private room: the link's secret wrapped by the browser for the room owner and room managers,  one wrap per user, so that each of them can copy the full address later.
  * @param denyDownload Whether visitors are left with viewing alone: with true downloading and copying through the link are blocked,  with false they are allowed.
  * @param `internal` Whether the link admits signed-in portal members only: with true a visitor has to sign in before the link  opens, with false anyone holding the address may follow it.
  * @param primary Whether this link becomes the primary link of the folder, the one the Copy link action of a client hands  out; a folder has one primary link at a time.
@@ -52,6 +58,21 @@ data class FolderLinkRequest (
 
     @Json(name = "password")
     val password: kotlin.String? = null,
+
+    @Json(name = "linkPublicKey")
+    val linkPublicKey: kotlin.String? = null,
+
+    @Json(name = "linkPrivateKeyEnc")
+    val linkPrivateKeyEnc: kotlin.String? = null,
+
+    @Json(name = "linkProofHash")
+    val linkProofHash: kotlin.String? = null,
+
+    @Json(name = "passwordRequired")
+    val passwordRequired: kotlin.Boolean? = null,
+
+    @Json(name = "linkSecretWraps")
+    val linkSecretWraps: kotlin.collections.List<LinkSecretWrapRequest>? = null,
 
     @Json(name = "denyDownload")
     val denyDownload: kotlin.Boolean? = null,

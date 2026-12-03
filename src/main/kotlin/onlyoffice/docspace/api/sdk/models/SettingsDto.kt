@@ -73,7 +73,7 @@ import com.squareup.moshi.JsonClass
  * @param walletLowBalance Whether the portal wallet has already dropped below its low-balance threshold, so a client can warn about  AI operations being cut off. It is reported to DocSpace administrators only and left empty for everyone  else, which is not the same as a healthy balance.
  * @param userNameRegex The pattern a member's first and last name has to match, so a client can validate a name before sending  it. It is a .NET regular expression and is applied to each name part separately.
  * @param invitationLimit How many invitations the portal may still send in the current window. Filled in for a signed-in caller  only, and set to the maximum value of a 32-bit integer on an installation that limits nothing.
- * @param plugins What the installation allows to be done with web plugins. Filled in for a signed-in caller only, with all  three flags `false` unless the installation switched plugins on.
+ * @param plugins What the installation allows to be done with web plugins. Filled in for a signed-in caller only, with  `enabled`, `upload` and `delete` `false` unless the installation switched them on.
  * @param formGallery Where the ready-made form templates are served from and which extension they carry. Filled in for a  signed-in caller only.
  * @param maxImageUploadSize The largest image the portal accepts as a logo or an avatar, in bytes. Filled in for a signed-in caller  only, and a larger upload is refused rather than resized.
  * @param logoText The wordmark to print next to the portal logo. It falls back to the built-in one while the portal has  stored no text of its own, so it is never empty.

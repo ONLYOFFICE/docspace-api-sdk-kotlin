@@ -21,7 +21,7 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * A sub-account of the wallet: its currency and balance.
+ * A sub-account of the account: one currency and the amount held in it.
  *
  * @param currency The three-character ISO 4217 currency symbol.
  * @param amount The amount in the specified currency.

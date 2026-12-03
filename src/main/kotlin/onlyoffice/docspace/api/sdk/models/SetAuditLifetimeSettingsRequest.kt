@@ -21,10 +21,10 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * How long the portal keeps its two security logs.
+ * The lifetimes of the portal's two security logs: how long login events are kept, and how far back the recent audit  events and the audit trail report reach.
  *
  * @param loginHistoryLifeTime How many days login events are kept, from 1 to 180.
- * @param auditTrailLifeTime How many days audit trail events are kept, from 1 to 180.
+ * @param auditTrailLifeTime How many days back the recent audit events and the audit trail report reach, from 1 to 180.
  * @param lastModified Accepted for compatibility with earlier clients and not read: the server keeps its own value.
  */
 

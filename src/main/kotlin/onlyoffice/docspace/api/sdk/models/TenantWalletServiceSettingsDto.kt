@@ -41,10 +41,11 @@ data class TenantWalletServiceSettingsDto (
     /**
      * The list of the enabled wallet services.
      *
-     * Values: AISearch,DocsCloudDevPack,DocsCloud,Admin,AITools,Backup,Storage
+     * Values: AdminYear,AISearch,DocsCloudDevPack,DocsCloud,Admin,AITools,Backup,Storage
      */
     @JsonClass(generateAdapter = false)
     enum class EnabledServices(val value: kotlin.Int) {
+        @Json(name = "-19") AdminYear(-19),
         @Json(name = "-18") AISearch(-18),
         @Json(name = "-16") DocsCloudDevPack(-16),
         @Json(name = "-15") DocsCloud(-15),

@@ -27,7 +27,7 @@ import com.squareup.moshi.JsonClass
  * @param thinks Whether the model can think at all. False hides the whole control.
  * @param canDisable Whether `off` really turns thinking off. False means the model thinks always and off only drops to its lowest depth (or leaves the default depth, where there is no knob).
  * @param depths Depths the model distinguishes, lowest first. Empty when thinking is an on/off switch with no depth (or the model doesn't think). A level not listed is clamped to the nearest one — see `clampReasoningLevel`.
- * @param defaultDepth The depth the model runs at when nothing asks for one — what a stored `off` means on a model that cannot be switched off. Known only where a catalogue reports it (OpenRouter's `default_effort`); otherwise `DEFAULT_REASONING_LEVEL` clamped to `depths` is assumed.
+ * @param defaultDepth The depth the model runs at when nothing asks for one — where a newly chosen model starts. Known only where a catalogue reports it (OpenRouter's `default_effort`); otherwise `DEFAULT_REASONING_LEVEL` clamped to `depths` is assumed.
  */
 
 

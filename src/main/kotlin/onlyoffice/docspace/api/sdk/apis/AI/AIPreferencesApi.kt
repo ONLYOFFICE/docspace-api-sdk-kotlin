@@ -38,11 +38,13 @@ interface AIPreferencesApi {
      * Removes the stored extended-thinking setting of a scope (the depth and, with it, the deep-mode toggle), after which reads fall back to the configured default rather than to false. `entityId` picks a room and omitting it clears the portal-wide preference. Clearing a scope that has no stored value is not an error. This differs from storing false, which is an explicit choice a later read reports as set.
      * Responses:
      *  - 200: Confirms the scope has no preference of its own and now inherits the default.
-     *  - 400: `entityId` is not a room ID.
+     *  - 400: `entityId` is not a room ID. A body that is not valid JSON is refused with 400 as well.
      *  - 401: Missing `asc_auth_key` cookie or `Authorization` header.
      *  - 403: AI is disabled for this portal, the caller is a guest, or the room named by `entityId` is one the caller cannot open. Relayed from the DocSpace AI service or the Files API.
      *  - 413: The request body is larger than 100 KB, the JSON parser's limit on this route.
      *  - 500: Unhandled failure. The reason is logged server-side and never echoed back.
+     *  - 502: The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read.
+     *  - 503: The DocSpace AI service or the Files API is unavailable; its status is relayed as it came.
      *
      * REST API Reference for aiPreferencesClearDeepMode Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-preferences-clear-deep-mode/
@@ -64,6 +66,8 @@ interface AIPreferencesApi {
      *  - 401: Missing `asc_auth_key` cookie or `Authorization` header.
      *  - 403: AI is disabled for this portal, the caller is a guest, or the room named by `entityId` is one the caller cannot open. Relayed from the DocSpace AI service or the Files API.
      *  - 500: Unhandled failure. The reason is logged server-side and never echoed back.
+     *  - 502: The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read.
+     *  - 503: The DocSpace AI service or the Files API is unavailable; its status is relayed as it came.
      *
      * REST API Reference for aiPreferencesGetDeepMode Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-preferences-get-deep-mode/
@@ -85,6 +89,8 @@ interface AIPreferencesApi {
      *  - 401: Missing `asc_auth_key` cookie or `Authorization` header.
      *  - 403: AI is disabled for this portal, the caller is a guest, or the room named by `entityId` is one the caller cannot open. Relayed from the DocSpace AI service or the Files API.
      *  - 500: Unhandled failure. The reason is logged server-side and never echoed back.
+     *  - 502: The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read.
+     *  - 503: The DocSpace AI service or the Files API is unavailable; its status is relayed as it came.
      *
      * REST API Reference for aiPreferencesGetReasoningLevel Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-preferences-get-reasoning-level/
@@ -106,6 +112,8 @@ interface AIPreferencesApi {
      *  - 401: Missing `asc_auth_key` cookie or `Authorization` header.
      *  - 403: AI is disabled for this portal, the caller is a guest, or the room named by `entityId` is one the caller cannot open. Relayed from the DocSpace AI service or the Files API.
      *  - 500: Unhandled failure. The reason is logged server-side and never echoed back.
+     *  - 502: The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read.
+     *  - 503: The DocSpace AI service or the Files API is unavailable; its status is relayed as it came.
      *
      * REST API Reference for aiPreferencesGetToolPermissionMode Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-preferences-get-tool-permission-mode/
@@ -127,6 +135,8 @@ interface AIPreferencesApi {
      *  - 401: Missing `asc_auth_key` cookie or `Authorization` header.
      *  - 403: AI is disabled for this portal, the caller is a guest, or the room named by `entityId` is one the caller cannot open. Relayed from the DocSpace AI service or the Files API.
      *  - 500: Unhandled failure. The reason is logged server-side and never echoed back.
+     *  - 502: The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read.
+     *  - 503: The DocSpace AI service or the Files API is unavailable; its status is relayed as it came.
      *
      * REST API Reference for aiPreferencesIsDeepModeSet Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-preferences-is-deep-mode-set/
@@ -144,11 +154,13 @@ interface AIPreferencesApi {
      * Stores the deep-mode toggle of a scope. `false` stores the `off` depth; `true` keeps the depth already stored and falls back to the default depth (`medium`) when none is. `value` has to be a real boolean: a string, a number or an absent value is rejected rather than coerced, so the string false cannot silently switch the setting on and an empty request cannot silently switch it off. `entityId` picks a room and omitting it writes the portal-wide preference. It is idempotent, so there is no need to read the current value first.
      * Responses:
      *  - 200: Confirms the preference was stored.
-     *  - 400: `value` is missing or is not a boolean, or `entityId` is not a room ID.
+     *  - 400: `value` is missing or is not a boolean, or `entityId` is not a room ID. A body that is not valid JSON is refused with 400 as well.
      *  - 401: Missing `asc_auth_key` cookie or `Authorization` header.
      *  - 403: AI is disabled for this portal, the caller is a guest, or the room named by `entityId` is one the caller cannot open. Relayed from the DocSpace AI service or the Files API.
      *  - 413: The request body is larger than 100 KB, the JSON parser's limit on this route.
      *  - 500: Unhandled failure. The reason is logged server-side and never echoed back.
+     *  - 502: The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read.
+     *  - 503: The DocSpace AI service or the Files API is unavailable; its status is relayed as it came.
      *
      * REST API Reference for aiPreferencesSetDeepMode Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-preferences-set-deep-mode/
@@ -166,11 +178,13 @@ interface AIPreferencesApi {
      * Persists the extended-thinking depth of the scope as its single stored value: a depth turns deep mode on at that depth, `off` turns it off and replaces the stored depth (a later deep-mode `true` without a depth lands on `medium`). `entityId` picks a room and omitting it writes the portal-wide preference. Idempotent.
      * Responses:
      *  - 200: Success.
-     *  - 400: `value` is not one of the depths, or `entityId` is not a room ID.
+     *  - 400: `value` is not one of the depths, or `entityId` is not a room ID. A body that is not valid JSON is refused with 400 as well.
      *  - 401: Missing `asc_auth_key` cookie or `Authorization` header.
      *  - 403: AI is disabled for this portal, the caller is a guest, or the room named by `entityId` is one the caller cannot open. Relayed from the DocSpace AI service or the Files API.
      *  - 413: The request body is larger than 100 KB, the JSON parser's limit on this route.
      *  - 500: Unhandled failure. The reason is logged server-side and never echoed back.
+     *  - 502: The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read.
+     *  - 503: The DocSpace AI service or the Files API is unavailable; its status is relayed as it came.
      *
      * REST API Reference for aiPreferencesSetReasoningLevel Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-preferences-set-reasoning-level/
@@ -188,11 +202,13 @@ interface AIPreferencesApi {
      * Persists the tool permission mode of the calling user. `value` has to be one of `ask`, `auto`, `allow`: anything else is rejected rather than coerced, so an absent or mistyped value can never overwrite the stored mode. `entityId` is validated like on the other writes and otherwise ignored - the mode applies to every chat of the user. Idempotent.
      * Responses:
      *  - 200: Confirms the preference was stored.
-     *  - 400: `value` is not one of `ask`, `auto`, `allow`, or `entityId` is not a room ID.
+     *  - 400: `value` is not one of `ask`, `auto`, `allow`, or `entityId` is not a room ID. A body that is not valid JSON is refused with 400 as well.
      *  - 401: Missing `asc_auth_key` cookie or `Authorization` header.
      *  - 403: AI is disabled for this portal, the caller is a guest, or the room named by `entityId` is one the caller cannot open. Relayed from the DocSpace AI service or the Files API.
      *  - 413: The request body is larger than 100 KB, the JSON parser's limit on this route.
      *  - 500: Unhandled failure. The reason is logged server-side and never echoed back.
+     *  - 502: The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read.
+     *  - 503: The DocSpace AI service or the Files API is unavailable; its status is relayed as it came.
      *
      * REST API Reference for aiPreferencesSetToolPermissionMode Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-preferences-set-tool-permission-mode/

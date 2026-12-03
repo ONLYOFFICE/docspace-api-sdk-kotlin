@@ -24,13 +24,17 @@ import com.squareup.moshi.JsonClass
  * The password that unlocks a protected external share link.
  *
  * @param password The password chosen by the member who shared the entry, spelled exactly as they typed it. It is compared  against the stored value and never returned back; a mismatch is reported through the answer's status instead  of an error.
+ * @param proof For a link of an item of a private room, in place of `password`: the ordinary base64 of the 32 bytes that the  visitor's page derives from the link's secret, and from the password when the link has one.
  */
 
 
 data class ExternalShareRequestParam (
 
     @Json(name = "password")
-    val password: kotlin.String? = null
+    val password: kotlin.String? = null,
+
+    @Json(name = "proof")
+    val proof: kotlin.String? = null
 
 ) {
 

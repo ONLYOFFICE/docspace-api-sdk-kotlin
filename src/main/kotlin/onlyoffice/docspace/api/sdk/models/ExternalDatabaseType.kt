@@ -23,7 +23,7 @@ import com.squareup.moshi.JsonClass
 /**
  * []
  *
- * Values: MySql,Sqlite
+ * Values: MySql,Sqlite,PostgreSql
  */
 
 @JsonClass(generateAdapter = false)
@@ -33,7 +33,10 @@ enum class ExternalDatabaseType(val value: kotlin.Int) {
     MySql(0),
 
     @Json(name = "1")
-    Sqlite(1);
+    Sqlite(1),
+
+    @Json(name = "2")
+    PostgreSql(2);
 
     /**
      * Override [toString()] to avoid using the enum variable name as the value, and instead use

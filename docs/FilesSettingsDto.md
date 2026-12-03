@@ -9,6 +9,7 @@
 | **extsWebPreviewed** | **kotlin.collections.List&lt;kotlin.String&gt;** | Documents the editor can open read-only. A format that is here but not in the edited list can be viewed and  not changed. |  [optional] |
 | **extsWebEdited** | **kotlin.collections.List&lt;kotlin.String&gt;** | Documents the editor can open for editing. Uploading a format outside this list and outside the convertible  list leaves a file that can only be downloaded. |  [optional] |
 | **extsWebEncrypt** | **kotlin.collections.List&lt;kotlin.String&gt;** | Documents that can be edited inside a private room, where the content is encrypted on the client. |  [optional] |
+| **docServiceEncryptionSupported** | **kotlin.Boolean** | Whether the connected document server can edit end-to-end encrypted files. When false, an encrypted file cannot be  opened in the editors, whatever `extsWebEncrypt` lists. |  [optional] |
 | **extsWebReviewed** | **kotlin.collections.List&lt;kotlin.String&gt;** | Documents that support the reviewing mode, so that granting review access to them is meaningful. |  [optional] |
 | **extsWebCustomFilterEditing** | **kotlin.collections.List&lt;kotlin.String&gt;** | Spreadsheets that support the custom filter mode, where a filter applied by one editor does not disturb the  others. |  [optional] |
 | **extsWebRestrictedEditing** | **kotlin.collections.List&lt;kotlin.String&gt;** | Documents that can only be filled in or commented on rather than edited freely, whatever access the caller  holds. |  [optional] |
@@ -39,11 +40,13 @@
 | **confirmDelete** | **kotlin.Boolean** | Whether the caller asked to be prompted before a deletion. Written by `PUT api/2.0/files/changedeleteconfrim`. |  [optional] |
 | **enableThirdParty** | **kotlin.Boolean** | Whether this portal allows third-party storages to be connected at all. It is set portal-wide by an  administrator, so a member sees it as read-only. |  [optional] |
 | **externalShare** | **kotlin.Boolean** | Whether links that open an entry without a portal account may be created in this portal. Set portal-wide by an  administrator. |  [optional] |
+| **privateRoomLinks** | **kotlin.Boolean** | Whether external links of items in private rooms may be created and opened in this portal. Set portal-wide by a  DocSpace admin, separately from `externalShare`; while it is false, the links stored before stay and open nothing. |  [optional] |
 | **externalShareSocialMedia** | **kotlin.Boolean** | Whether the share-to-network buttons are offered next to an external link. It is reported as false whenever  external sharing itself is off. |  [optional] |
 | **storeOriginalFiles** | **kotlin.Boolean** | Whether the caller's uploads keep the original file when the portal converts them. With false the conversion  replaces the uploaded file with a new version of it. |  [optional] |
 | **keepNewFileName** | **kotlin.Boolean** | Whether the caller asked for new documents to be created with the default name instead of being prompted for  one. |  [optional] |
 | **displayFileExtension** | **kotlin.Boolean** | Whether the caller asked to see extensions in file titles. Stored titles always carry the extension whatever  this says. |  [optional] |
 | **showQuickActions** | **kotlin.Boolean** | Specifies whether to display the quick action buttons. |  [optional] |
+| **deepLinkHandlingMode** | [**DeepLinkHandlingMode**](DeepLinkHandlingMode.md) | How the caller chose to open documents in a mobile browser: ask each time, stay in the browser, or open the  mobile app. `ProvideChoice` for an account that never chose and for an external-link visitor without a session.  The value is the caller's own, whatever the portal mode of `GET api/2.0/settings/deeplink`; the app applies it  only while that mode is `ProvideChoice`. |  [optional] |
 | **convertNotify** | **kotlin.Boolean** | Whether the caller is told about the result of a conversion. There is no operation in this document that  writes it. |  [optional] |
 | **hideConfirmCancelOperation** | **kotlin.Boolean** | Whether the prompt shown before a running operation is abandoned is hidden for the caller. |  [optional] |
 | **hideConfirmConvertSave** | **kotlin.Boolean** | Whether the prompt that offers to keep a copy in the original format on conversion is hidden for the caller.  Once true it cannot be turned back through the API. |  [optional] |

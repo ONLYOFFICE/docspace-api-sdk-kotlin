@@ -16,6 +16,7 @@
 
 package onlyoffice.docspace.api.sdk.models
 
+import onlyoffice.docspace.api.sdk.models.AiContextRoomKind
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -25,6 +26,8 @@ import com.squareup.moshi.JsonClass
  *
  * @param id The room ID.
  * @param name The room title.
+ * @param path Where the folder sits, as the host shows it (My documents / Reports): a folder's pill names it in full.
+ * @param kind Whether a connected data source is a room or a folder, for a host that tells them apart: the composer draws its icon and words its remove control by it. Optional - an entry without one (saved before the field existed, or from a host that does not say) is drawn as a folder.
  */
 
 
@@ -34,7 +37,13 @@ data class AiContextRoom (
     val id: kotlin.String,
 
     @Json(name = "name")
-    val name: kotlin.String
+    val name: kotlin.String,
+
+    @Json(name = "path")
+    val path: kotlin.String? = null,
+
+    @Json(name = "kind")
+    val kind: AiContextRoomKind? = null
 
 ) {
 

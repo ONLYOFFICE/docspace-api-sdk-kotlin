@@ -44,5 +44,7 @@
 
     * `AiCredit` (value: `19`)
 
+    * `GoodwillExpiration` (value: `20`)
+
 
 

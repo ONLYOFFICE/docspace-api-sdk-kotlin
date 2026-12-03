@@ -17,7 +17,7 @@
 package onlyoffice.docspace.api.sdk.models
 
 import onlyoffice.docspace.api.sdk.models.AiAssignmentsExpanded
-import onlyoffice.docspace.api.sdk.models.AiProfile
+import onlyoffice.docspace.api.sdk.models.AiDocspaceProfile
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -34,7 +34,7 @@ import com.squareup.moshi.JsonClass
 data class AiAssignmentsGetAllAssignments200Response (
 
     @Json(name = "assignments")
-    val assignments: kotlin.collections.Map<kotlin.String, AiProfile>,
+    val assignments: kotlin.collections.Map<kotlin.String, AiDocspaceProfile>,
 
     @Json(name = "profilesTotal")
     val profilesTotal: kotlin.Int,

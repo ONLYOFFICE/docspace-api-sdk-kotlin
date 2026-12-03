@@ -34,12 +34,15 @@ import com.squareup.moshi.JsonClass
  * @param basedOn Selects the response-format parser used by the `external` provider. Ignored for any other `providerType`.  Supported values are `openai`, `anthropic`, `mistral` and `openrouter`. Remaining values (`genai`, `stabilityai`, …) are accepted by the type but not yet implemented; passing one raises an error at request time.
  * @param reasoning Whether extended thinking is enabled for this profile's model.
  * @param reasoningSupport What the model can do with extended thinking, as the provider's catalogue reported it when the profile was saved; the effort choices in the chat follow it. When absent, the abilities are taken from the model ID.
+ * @param contextWindow Size of the selected model's context window in tokens, as the provider's catalogue reported it at save time (see `Model.contextWindow`). The engine's history compaction measures the thread against it; when absent the id-based table answers, and when that has no row either, `CompactionOptions.defaultContextWindow`. Hosts persist it with the rest of the profile.
  * @param capabilities Bitmask of capabilities supported by the selected model.
  * @param canUseTool Result of the live tool-capability probe performed at create time and on changes to `modelId` / `providerType` / `baseUrl`. `undefined` means the probe has never run for this profile (legacy record).
  * @param useResponsesApi Result of the live Responses-API probe (parallel to `canUseTool`). `true` means the model speaks `/v1/responses` and the OpenAI provider must route through `client.responses.create` — required for gpt-5+ reasoning models that reject `reasoning_effort` together with `tools` on `/v1/chat/completions`. Probed at create time and whenever `modelId` / `providerType` / `baseUrl` change. `undefined` means the probe never ran (legacy record) — readers treat that as `false`.
+ * @param strictTools Whether the provider took a tool sent with `strict: true` in the profile probe. Then tools with a closed schema go out strict. `undefined` (never probed) means no strict.
  * @param isCloudProvider Whether this profile uses a cloud-hosted provider (e.g. ONLYOFFICE DocSpace).
  * @param useProxy Whether the chat client sends this profile's provider requests through the portal's proxy instead of directly. Has no effect when no proxy is configured.
  * @param createdAt Creation timestamp (ms since epoch). Used to sort the AI models list newest-first.
+ * @param byokProvider BYOK provider id when the profile runs on the portal's own provider key.
  */
 
 
@@ -69,6 +72,9 @@ data class AiProfilesGetById200Response (
     @Json(name = "reasoningSupport")
     val reasoningSupport: AiReasoningSupport? = null,
 
+    @Json(name = "contextWindow")
+    val contextWindow: java.math.BigDecimal? = null,
+
     @Json(name = "capabilities")
     val capabilities: java.math.BigDecimal? = null,
 
@@ -78,6 +84,9 @@ data class AiProfilesGetById200Response (
     @Json(name = "useResponsesApi")
     val useResponsesApi: kotlin.Boolean? = null,
 
+    @Json(name = "strictTools")
+    val strictTools: kotlin.Boolean? = null,
+
     @Json(name = "isCloudProvider")
     val isCloudProvider: kotlin.Boolean? = null,
 
@@ -85,7 +94,10 @@ data class AiProfilesGetById200Response (
     val useProxy: kotlin.Boolean? = null,
 
     @Json(name = "createdAt")
-    val createdAt: java.math.BigDecimal? = null
+    val createdAt: java.math.BigDecimal? = null,
+
+    @Json(name = "byokProvider")
+    val byokProvider: kotlin.String? = null
 
 ) {
 

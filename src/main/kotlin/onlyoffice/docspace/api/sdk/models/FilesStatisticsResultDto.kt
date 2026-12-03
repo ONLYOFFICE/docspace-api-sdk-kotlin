@@ -28,7 +28,7 @@ import com.squareup.moshi.JsonClass
  * @param trashUsedSpace The space held by the items deleted to the trash from any section, which is given back only when the trash is  emptied or the items are erased for good.
  * @param archiveUsedSpace The space taken by the content of the archived rooms, the archived form filling rooms included. Restoring a  room moves its space back to `roomsUsedSpace` or `formsUsedSpace`.
  * @param roomsUsedSpace The space taken by the content of the active rooms, except the form filling rooms, whose content is reported  in `formsUsedSpace`. Archiving a room moves its space to `archiveUsedSpace`.
- * @param aiAgentsUsedSpace The space taken by the content of the AI agents section, which exists only in a portal where the AI agents  feature is active; creating an AI room is not enough to bring the section into being.
+ * @param aiAgentsUsedSpace The space taken by the content of the AI rooms section: the AI agents, knowledge bases and skill sets. It is  absent while the portal has not created the root folder of that section yet.
  * @param formsUsedSpace The space taken by the content of the active form filling rooms, which is kept apart from `roomsUsedSpace`  even though those rooms are listed among the rooms.
  */
 

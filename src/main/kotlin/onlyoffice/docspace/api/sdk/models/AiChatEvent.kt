@@ -70,7 +70,7 @@ data class AiChatEvent (
     /**
      * Emitted once per `sendWithStream` call, immediately after the user message has been persisted by storage and before the assistant stream starts. Carries the storage-assigned `id` and `createdAt`. The UI uses it to render the user bubble — no client-side optimistic placeholder is needed, which keeps the runtime tree free of phantom nodes from index-fallback ids.
      *
-     * Values: userMinusMessageMinusStored,messageMinusStart,messageMinusDelta,messageMinusEnd,messageMinusIncomplete,toolMinusCallMinusPending,threadMinusTitle
+     * Values: userMinusMessageMinusStored,messageMinusStart,messageMinusDelta,messageMinusEnd,messageMinusIncomplete,toolMinusCallMinusPending,threadMinusTitle,contextMinusCompacted
      */
     @JsonClass(generateAdapter = false)
     enum class Type(val value: kotlin.String) {
@@ -80,7 +80,8 @@ data class AiChatEvent (
         @Json(name = "message-end") messageMinusEnd("message-end"),
         @Json(name = "message-incomplete") messageMinusIncomplete("message-incomplete"),
         @Json(name = "tool-call-pending") toolMinusCallMinusPending("tool-call-pending"),
-        @Json(name = "thread-title") threadMinusTitle("thread-title");
+        @Json(name = "thread-title") threadMinusTitle("thread-title"),
+        @Json(name = "context-compacted") contextMinusCompacted("context-compacted");
     }
 
 }

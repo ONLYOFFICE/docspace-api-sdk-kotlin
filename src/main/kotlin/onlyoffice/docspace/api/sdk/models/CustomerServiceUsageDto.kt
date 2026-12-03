@@ -16,6 +16,7 @@
 
 package onlyoffice.docspace.api.sdk.models
 
+import onlyoffice.docspace.api.sdk.models.OperationSourceDto
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -32,6 +33,8 @@ import com.squareup.moshi.JsonClass
  * @param operationCount How many separate charges the total was added up from. The charges themselves are in  `GET api/2.0/portal/payment/customer/operations`.
  * @param price What one unit of the service costs today, not what it cost during the period. It is `0` when the service  is no longer on the installation's price list.
  * @param subscription Whether the service is billed as a standing subscription rather than per unit consumed. It is derived  from today's price list, so it describes the service as it is sold now.
+ * @param byok Whether the total is AI consumption paid with the portal's own provider keys rather than from the wallet. It  is `false` on a total into which that consumption was merged, which mixes the two.
+ * @param sources Which sub-accounts of the portal `totalAmount` was taken from, and how much fell on each - the consumption may  be paid partly from the bonuses and partly from the money paid into the wallet. It is `null` on a total the  accounting service reported without the split, or on a total merged from several when one of them had none.
  */
 
 
@@ -62,7 +65,13 @@ data class CustomerServiceUsageDto (
     val price: kotlin.Double? = null,
 
     @Json(name = "subscription")
-    val subscription: kotlin.Boolean? = null
+    val subscription: kotlin.Boolean? = null,
+
+    @Json(name = "byok")
+    val byok: kotlin.Boolean? = null,
+
+    @Json(name = "sources")
+    val sources: kotlin.collections.List<OperationSourceDto>? = null
 
 ) {
 

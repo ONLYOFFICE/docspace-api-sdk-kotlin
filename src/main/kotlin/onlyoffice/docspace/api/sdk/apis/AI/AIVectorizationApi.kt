@@ -34,10 +34,14 @@ interface AIVectorizationApi {
      * Queues the indexing of the portal files named in the body so their contents can be retrieved during a chat round. The body is proxied unchanged to the DocSpace AI service, which validates it and owns the job. Indexing is asynchronous and fire-and-forget: the answer acknowledges the request without carrying a job handle, so there is nothing to poll and progress is not reported here. The embedding provider used is the one in `GET api/2.0/ai/config/vectorization`, and changing that setting does not re-index anything already indexed - queue it again for that.
      * Responses:
      *  - 200: Confirms the indexing was queued. It carries no job handle, so there is nothing to poll.
+     *  - 400: The AI service refused the request, for instance one that names no file. A body that is not valid JSON is refused with 400 as well.
      *  - 401: Missing `asc_auth_key` cookie or `Authorization` header.
      *  - 403: AI is disabled for this portal, the caller is a guest, or the room named by `entityId` is one the caller cannot open. Relayed from the DocSpace AI service or the Files API.
+     *  - 404: A file named in the request does not exist.
      *  - 413: The request body is larger than 100 KB, the JSON parser's limit on this route.
      *  - 500: Unhandled failure. The reason is logged server-side and never echoed back.
+     *  - 502: The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read.
+     *  - 503: The DocSpace AI service or the Files API is unavailable; its status is relayed as it came.
      *
      * REST API Reference for aiVectorizationStartTask Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-vectorization-start-task/

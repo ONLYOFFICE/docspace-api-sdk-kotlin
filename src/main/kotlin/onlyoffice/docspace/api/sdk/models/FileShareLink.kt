@@ -17,6 +17,7 @@
 package onlyoffice.docspace.api.sdk.models
 
 import onlyoffice.docspace.api.sdk.models.ApiDateTime
+import onlyoffice.docspace.api.sdk.models.LinkSecretWrapDto
 import onlyoffice.docspace.api.sdk.models.LinkType
 
 import com.squareup.moshi.Json
@@ -31,6 +32,10 @@ import com.squareup.moshi.JsonClass
  * @param expirationDate The moment the link stops working, written with the offset of the portal time zone. Null when the link was  left without an end.
  * @param linkType Which of the two jobs the link does: letting somebody into the room as a member, or handing out the entry  itself. The counters of uses are filled in for the first kind only.
  * @param password The password a visitor has to send before the link resolves, readable only by those who may manage the link.  Empty when the link asks for none.
+ * @param passwordRequired For an external link of an item in a private room, whether its visitor has to type a password. Such a link  never has `password`: the password stays in the browser of whoever set it. Null on every other link.
+ * @param linkPublicKey For an external link of an item in a private room, the public X25519 key of the link as base64 of 32 bytes: the  key that file keys are wrapped for when they are issued to the link. Null on every other link.
+ * @param linkSecretWrap For an external link of an item in a private room: the link's secret wrapped for the caller, who manages the  room's links. Null when no manager has wrapped it for the caller yet, and on every other link.
+ * @param managersWithoutLinkSecretWrap For an external link of an item in a private room: the room owner and room managers the link's secret is not  wrapped for, ordered by id; a manager who has the address can wrap it for them. Empty when every one has a wrap,  null on every other link.
  * @param denyDownload Whether visitors coming through this link may only read the entry in the editor and not download or print it.
  * @param isExpired Whether the moment in `expirationDate` has already passed, which leaves the link in place but refuses  everybody who opens it.
  * @param primary Whether this is the one link the entry always keeps: a public or a form-filling room is given it at creation,  and deleting it there only makes a new one.
@@ -60,6 +65,18 @@ data class FileShareLink (
 
     @Json(name = "password")
     val password: kotlin.String? = null,
+
+    @Json(name = "passwordRequired")
+    val passwordRequired: kotlin.Boolean? = null,
+
+    @Json(name = "linkPublicKey")
+    val linkPublicKey: kotlin.String? = null,
+
+    @Json(name = "linkSecretWrap")
+    val linkSecretWrap: LinkSecretWrapDto? = null,
+
+    @Json(name = "managersWithoutLinkSecretWrap")
+    val managersWithoutLinkSecretWrap: kotlin.collections.List<java.util.UUID>? = null,
 
     @Json(name = "denyDownload")
     val denyDownload: kotlin.Boolean? = null,

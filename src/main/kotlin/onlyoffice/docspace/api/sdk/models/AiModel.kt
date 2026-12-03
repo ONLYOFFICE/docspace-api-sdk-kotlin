@@ -31,6 +31,7 @@ import com.squareup.moshi.JsonClass
  * @param reasoning Whether this model supports extended thinking / chain-of-thought reasoning.
  * @param reasoningSupport What the model can do with extended thinking, when the provider's catalogue reports it (OpenRouter and the ONLYOFFICE route do). Copied onto the profile when it is saved; when absent, the abilities are taken from the model ID.
  * @param capabilities Bitmask of model capabilities (Chat, Image, Vision, Tools, etc.). Used to filter models per `ActionType`.
+ * @param contextWindow Size of the model's context window in tokens, when the provider's catalogue reports one (OpenRouter and the ONLYOFFICE route carry `context_length`). Copied onto the profile at save time; absent, the widget falls back to the id-based table in `core/providers/context-window`.
  * @param created Release date as a Unix timestamp in **seconds**, when the provider's catalogue reports one (OpenAI-shaped `/models` responses and OpenRouter carry `created`; Anthropic carries an ISO `created_at`). The model picker sorts on it so the newest releases come first; entries without it fall back to alphabetical order.
  */
 
@@ -54,6 +55,9 @@ data class AiModel (
 
     @Json(name = "capabilities")
     val capabilities: java.math.BigDecimal? = null,
+
+    @Json(name = "contextWindow")
+    val contextWindow: java.math.BigDecimal? = null,
 
     @Json(name = "created")
     val created: java.math.BigDecimal? = null

@@ -23,7 +23,7 @@ import com.squareup.moshi.JsonClass
 /**
  * How a folder is to be deleted.
  *
- * @param deleteAfter Whether the deletion waits for the editing sessions on the contents to end: with true a folder somebody is  working in is removed once they are done, with false the deletion starts at once.
+ * @param deleteAfter Whether `GET api/2.0/files/fileops` keeps the finished deletion: `true` removes it from that list, so its  result cannot be read; `false` keeps it there.
  * @param immediately Whether the folder is discarded for good instead of being moved to the Trash section: with false it can be  restored from Trash, with true it cannot be recovered. Inside a room there is no Trash and the deletion is  final either way.
  */
 

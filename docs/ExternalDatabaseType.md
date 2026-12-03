@@ -8,5 +8,7 @@
 
     * `Sqlite` (value: `1`)
 
+    * `PostgreSql` (value: `2`)
+
 
 

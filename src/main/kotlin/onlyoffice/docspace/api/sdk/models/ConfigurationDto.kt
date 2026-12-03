@@ -42,6 +42,7 @@ import com.squareup.moshi.JsonClass
  * @param startFilling Whether this caller may start a filling session on the form from inside the editor. It stays empty when the  file is not a form opened where starting is possible at all.
  * @param fillingStatus True once the caller holds a role in the running filling session of this form. It stays empty outside a  virtual data room, where roles are the only place it is set.
  * @param startFillingMode Which filling button the editor offers: none at all, sharing the form out for others to fill, starting a  filling session, or starting one inside the form-filling room.
+ * @param trackFormFieldChanges True when the editor should report the form fields renamed while the original form of a form-filling room is  edited, which is exactly when `PUT api/2.0/files/file/{fileId}/fieldchanges` accepts the reports. It is false  when the form is opened for viewing or filling, when the caller may not edit it, for a copy of a form, outside  a form-filling room, and with Document Server Community Edition, whose editors cannot tell the fields of the  open form.
  * @param fillingSessionId Identifies the filling session this opening belongs to, and is empty when the document is not opened as part  of one. Submissions made in the editor are collected under it.
  * @param quotaExceededScope Names the quota that ran out - the user, the room or the portal - and is set only when the document had to be  opened read-only because of it.
  * @param generationToolCallState The generation the editor should run as soon as the document opens. It is set only for a document an AI agent  produced and left waiting for its content, and is empty for every other file.
@@ -85,6 +86,9 @@ data class ConfigurationDto (
 
     @Json(name = "startFillingMode")
     val startFillingMode: StartFillingMode? = null,
+
+    @Json(name = "trackFormFieldChanges")
+    val trackFormFieldChanges: kotlin.Boolean? = null,
 
     @Json(name = "fillingSessionId")
     val fillingSessionId: kotlin.String? = null,

@@ -430,6 +430,12 @@
 
     * `PrivacyRoomKeyDeleted` (value: `5163`)
 
+    * `FileKeysSet` (value: `5164`)
+
+    * `RoomFileKeysRevoked` (value: `5165`)
+
+    * `PrivateLinkOpened` (value: `5166`)
+
     * `FileSavedButUserQuotaExceeded` (value: `5201`)
 
     * `FileNotSavedDueToUserQuota` (value: `5202`)
@@ -445,6 +451,8 @@
     * `DocumentsShowQuickActionsUpdated` (value: `5207`)
 
     * `FileOpenedByDocumentBuilder` (value: `5208`)
+
+    * `DocumentsDeepLinkSettingsUpdated` (value: `5209`)
 
     * `MetadataTemplateCreated` (value: `5300`)
 
@@ -717,6 +725,18 @@
     * `RoomsUnlinkedFromAiProject` (value: `6122`)
 
     * `AiProjectProfileAssigned` (value: `6123`)
+
+    * `AiByokKeySet` (value: `6124`)
+
+    * `AiByokKeyDeleted` (value: `6125`)
+
+    * `AiDocumentAgentSettingsUpdated` (value: `6126`)
+
+    * `CustomerPromoCodeApplied` (value: `6127`)
+
+    * `PersonalWebPluginUpdated` (value: `6130`)
+
+    * `PersonalWebPluginDeleted` (value: `6131`)
 
     * `ContactAdminMailSent` (value: `7000`)
 

@@ -26,7 +26,7 @@ import com.squareup.moshi.JsonClass
  * @param id The operation ID.
  * @param progress The operation progress percentage.
  * @param isCompleted Specifies if the operation is completed.
- * @param error The operation error message.
+ * @param error Why the operation failed: the text of a refusal, such as a missing folder or a lack of rights, or a generic text  for any other failure, a cancelled pass included. Null while it runs and after it succeeds.
  * @param templateIds The IDs of the metadata templates the operation propagates to the subtree. Empty when there is no operation to  report, so the answer describes nothing in progress.
  */
 

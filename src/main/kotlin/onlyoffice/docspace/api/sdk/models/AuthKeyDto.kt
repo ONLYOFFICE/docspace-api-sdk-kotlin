@@ -28,8 +28,9 @@ import com.squareup.moshi.JsonClass
  * @param title The authorization key title.
  * @param type The field type: text, password, select, toggle.
  * @param options The list of options for select type fields.
- * @param dependsOn The name of another key this field depends on for visibility.
- * @param dependsOnValue The value of the `dependsOn` key that makes this field visible.
+ * @param dependsOn The name of another key of the same form this field depends on for visibility; null when the field is always shown.
+ * @param dependsOnValue The first of `dependsOnValues`, kept for clients that read a single value; null when the field is always shown.
+ * @param dependsOnValues Every value of the `dependsOn` key that makes this field visible; null when the field is always shown. Read this  list rather than `dependsOnValue`, which holds only its first value.
  */
 
 
@@ -54,7 +55,10 @@ data class AuthKeyDto (
     val dependsOn: kotlin.String? = null,
 
     @Json(name = "dependsOnValue")
-    val dependsOnValue: kotlin.String? = null
+    val dependsOnValue: kotlin.String? = null,
+
+    @Json(name = "dependsOnValues")
+    val dependsOnValues: kotlin.collections.List<kotlin.String>? = null
 
 ) {
 

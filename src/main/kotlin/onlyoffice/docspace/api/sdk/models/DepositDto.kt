@@ -17,6 +17,7 @@
 package onlyoffice.docspace.api.sdk.models
 
 import onlyoffice.docspace.api.sdk.models.ApiDateTime
+import onlyoffice.docspace.api.sdk.models.DepositInitiator
 import onlyoffice.docspace.api.sdk.models.OperationStatus
 
 import com.squareup.moshi.Json
@@ -30,6 +31,7 @@ import com.squareup.moshi.JsonClass
  * @param amount The amount that went into the wallet, in `currency`.
  * @param currency The currency `amount` is expressed in, as a three-letter ISO 4217 code - the accounting currency of the  wallet.
  * @param status How the top-up ended. A pending one is still being settled and may change later, so only a completed one has  actually raised the balance.
+ * @param initiator Who started the top-up: a portal user, or the portal itself, by the automatic top-up or to renew a  subscription. It is `null` if the accounting service did not report the initiator or sent a kind the portal  does not know.
  * @param hasInvoice Whether the billing provider holds an invoice for the payment behind the top-up, which is when  `GET api/2.0/portal/payment/customer/deposits/{id}/invoice` can open it. It is `false` for a top-up whose  payment came without one, and asking for its invoice then fails with 404.
  */
 
@@ -50,6 +52,9 @@ data class DepositDto (
 
     @Json(name = "status")
     val status: OperationStatus? = null,
+
+    @Json(name = "initiator")
+    val initiator: DepositInitiator? = null,
 
     @Json(name = "hasInvoice")
     val hasInvoice: kotlin.Boolean? = null

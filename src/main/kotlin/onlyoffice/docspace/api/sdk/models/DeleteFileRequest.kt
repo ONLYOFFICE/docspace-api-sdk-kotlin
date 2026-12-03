@@ -23,8 +23,8 @@ import com.squareup.moshi.JsonClass
 /**
  * The parameters of a single file deletion.
  *
- * @param deleteAfter When to delete: `true` waits until the editing session on the file has ended, `false` deletes at once, pulling  the file away from whoever is working on it.
- * @param immediately Where the file goes: `false` moves it to Trash, from where it can be restored, `true` deletes it for good.  Inside a room, where there is no Trash, deletion is always final.
+ * @param deleteAfter Whether `GET api/2.0/files/fileops` keeps the finished deletion: `true` removes it from that list, so its  result cannot be read; `false` keeps it there.
+ * @param immediately Where the file goes: `false` moves it to the trash, from where it can be restored, `true` deletes it for good.
  */
 
 

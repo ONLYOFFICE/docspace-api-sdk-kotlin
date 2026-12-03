@@ -18,14 +18,14 @@
 | **lastName** | **kotlin.String** | The user last name. |  [optional] |
 | **userName** | **kotlin.String** | The user username. |  [optional] |
 | **email** | **kotlin.String** | The user email. |  [optional] |
-| **contacts** | [**kotlin.collections.List&lt;Contact&gt;**](Contact.md) | The list of user contacts. |  [optional] |
+| **contacts** | [**kotlin.collections.List&lt;Contact&gt;**](Contact.md) | The list of user contacts. Not returned to a User or a Guest for another account, as they have no access to  the contacts of the portal. |  [optional] |
 | **status** | [**EmployeeStatus**](EmployeeStatus.md) | The user status. |  [optional] |
 | **activationStatus** | [**EmployeeActivationStatus**](EmployeeActivationStatus.md) | The user activation status. |  [optional] |
 | **terminated** | [**ApiDateTime**](ApiDateTime.md) | The date when the user account was terminated. |  [optional] |
 | **department** | **kotlin.String** | The user department. |  [optional] |
-| **groups** | [**kotlin.collections.List&lt;GroupSummaryDto&gt;**](GroupSummaryDto.md) | The list of user groups. |  [optional] |
-| **location** | **kotlin.String** | The user location. |  [optional] |
-| **notes** | **kotlin.String** | The user notes. |  [optional] |
+| **groups** | [**kotlin.collections.List&lt;GroupSummaryDto&gt;**](GroupSummaryDto.md) | The list of user groups. Not returned to a User or a Guest for another account. |  [optional] |
+| **location** | **kotlin.String** | The user location. Not returned to a User or a Guest for another account. |  [optional] |
+| **notes** | **kotlin.String** | The user notes. Not returned to a User or a Guest for another account. |  [optional] |
 | **isAdmin** | **kotlin.Boolean** | Specifies if the user is an administrator or not. |  [optional] |
 | **isRoomAdmin** | **kotlin.Boolean** | Specifies if the user is a room administrator or not. |  [optional] |
 | **isLDAP** | **kotlin.Boolean** | Specifies if the LDAP settings are enabled for the user or not. |  [optional] |
@@ -34,8 +34,8 @@
 | **isVisitor** | **kotlin.Boolean** | Specifies if the user is a portal visitor or not. |  [optional] |
 | **isCollaborator** | **kotlin.Boolean** | Specifies if the user is a portal collaborator or not. |  [optional] |
 | **cultureName** | **kotlin.String** | The user culture code. |  [optional] |
-| **mobilePhone** | **kotlin.String** | The user mobile phone number. |  [optional] |
-| **mobilePhoneActivationStatus** | [**MobilePhoneActivationStatus**](MobilePhoneActivationStatus.md) | The mobile phone activation status. |  [optional] |
+| **mobilePhone** | **kotlin.String** | The user mobile phone number. Not returned to a User or a Guest for another account. |  [optional] |
+| **mobilePhoneActivationStatus** | [**MobilePhoneActivationStatus**](MobilePhoneActivationStatus.md) | The mobile phone activation status. For another account a User or a Guest always gets the default value,  as the phone itself is not returned to them. |  [optional] |
 | **isSSO** | **kotlin.Boolean** | Specifies if the SSO settings are enabled for the user or not. |  [optional] |
 | **theme** | [**DarkThemeSettingsType**](DarkThemeSettingsType.md) | The user theme settings. |  [optional] |
 | **quotaLimit** | **kotlin.Long** | The user quota limit. |  [optional] |

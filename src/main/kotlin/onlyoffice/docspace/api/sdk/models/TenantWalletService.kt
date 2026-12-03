@@ -21,13 +21,16 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * [-18 - AISearch, -16 - DocsCloudDevPack, -15 - DocsCloud, -14 - Admin, -13 - AITools, -12 - Backup, -11 - Storage]
+ * [-19 - AdminYear, -18 - AISearch, -16 - DocsCloudDevPack, -15 - DocsCloud, -14 - Admin, -13 - AITools, -12 - Backup, -11 - Storage]
  *
- * Values: AISearch,DocsCloudDevPack,DocsCloud,Admin,AITools,Backup,Storage
+ * Values: AdminYear,AISearch,DocsCloudDevPack,DocsCloud,Admin,AITools,Backup,Storage
  */
 
 @JsonClass(generateAdapter = false)
 enum class TenantWalletService(val value: kotlin.Int) {
+
+    @Json(name = "-19")
+    AdminYear(-19),
 
     @Json(name = "-18")
     AISearch(-18),

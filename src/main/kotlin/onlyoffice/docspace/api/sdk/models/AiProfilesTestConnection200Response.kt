@@ -24,11 +24,15 @@ import com.squareup.moshi.JsonClass
 /**
  * 
  *
- * @param message 
+ * @param `field` The field of the profile the provider refused, when the engine can tell.
+ * @param message Why the test failed.
  */
 
 
 data class AiProfilesTestConnection200Response (
+
+    @Json(name = "field")
+    val `field`: kotlin.String? = null,
 
     @Json(name = "message")
     val message: kotlin.String? = null

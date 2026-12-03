@@ -19,7 +19,7 @@
 ## Enum: type
 | Name | Value |
 | ---- | ----- |
-| type | user-message-stored, message-start, message-delta, message-end, message-incomplete, tool-call-pending, thread-title |
+| type | user-message-stored, message-start, message-delta, message-end, message-incomplete, tool-call-pending, thread-title, context-compacted |
 
 
 

@@ -21,9 +21,9 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * [Active - Active, Archive - Archive, Any - Any, RecentByLinks - Recent by links, Templates - Template, Knowledge - Knowledge, ResultStorage - Result storage, AiAgents - AiAgents, Forms - Forms, FormTemplates - Form templates, AiHub - AiHub]
+ * [Active - Active, Archive - Archive, Any - Any, RecentByLinks - Recent by links, Templates - Template, Knowledge - Knowledge, ResultStorage - Result storage, AiAgents - AiAgents, Forms - Forms, FormTemplates - Form templates, AiHub - AiHub, PrivateRooms - Private rooms]
  *
- * Values: Active,Archive,Any,RecentByLinks,Templates,Knowledge,ResultStorage,AiAgents,Forms,FormTemplates,AiHub
+ * Values: Active,Archive,Any,RecentByLinks,Templates,Knowledge,ResultStorage,AiAgents,Forms,FormTemplates,AiHub,PrivateRooms
  */
 
 @JsonClass(generateAdapter = false)
@@ -60,7 +60,10 @@ enum class SearchArea(val value: kotlin.String) {
     FormTemplates("FormTemplates"),
 
     @Json(name = "AiHub")
-    AiHub("AiHub");
+    AiHub("AiHub"),
+
+    @Json(name = "PrivateRooms")
+    PrivateRooms("PrivateRooms");
 
     /**
      * Override [toString()] to avoid using the enum variable name as the value, and instead use

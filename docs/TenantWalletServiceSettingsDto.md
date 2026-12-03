@@ -12,7 +12,7 @@
 ## Enum: enabledServices
 | Name | Value |
 | ---- | ----- |
-| enabledServices | -18, -16, -15, -14, -13, -12, -11 |
+| enabledServices | -19, -18, -16, -15, -14, -13, -12, -11 |
 
 
 

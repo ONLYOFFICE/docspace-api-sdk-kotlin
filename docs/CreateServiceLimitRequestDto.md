@@ -4,7 +4,7 @@
 ## Properties
 | Name | Type | Description | Notes |
 | ------------ | ------------- | ------------- | ------------- |
-| **scope** | [**ServiceLimitScope**](ServiceLimitScope.md) | Whom the limit applies to. |  [optional] |
+| **scope** | [**ServiceLimitScope**](ServiceLimitScope.md) | Whom the limit applies to. |  |
 | **userId** | [**java.util.UUID**](java.util.UUID.md) | The ID of the portal user a personal limit is set for, as returned in `id` by the people operations. |  [optional] |
 | **amountValue** | **kotlin.Double** | The most money the AI services may cost per period, in their currency, which cannot be chosen. Zero blocks the  AI services completely. |  [optional] |
 | **quantityValue** | **kotlin.Int** | The largest quantity the AI services may consume per period, in their common unit. Zero blocks the AI services  completely. |  [optional] |

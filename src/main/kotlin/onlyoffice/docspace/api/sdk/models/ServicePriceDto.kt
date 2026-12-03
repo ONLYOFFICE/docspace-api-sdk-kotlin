@@ -34,7 +34,6 @@ import com.squareup.moshi.JsonClass
  * @param costPrice The cost price.
  * @param extraCharge The extra charge added to the cost price.
  * @param servicePrice The resulting service price.
- * @param quota The quota the price is set for.
  * @param timeBound The period the price is effective in.
  * @param status The price status.
  * @param created The date and time when the price was created.
@@ -65,9 +64,6 @@ data class ServicePriceDto (
 
     @Json(name = "servicePrice")
     val servicePrice: kotlin.Double? = null,
-
-    @Json(name = "quota")
-    val quota: kotlin.Double? = null,
 
     @Json(name = "timeBound")
     val timeBound: TimeBoundDto? = null,

@@ -46,14 +46,14 @@ import com.squareup.moshi.JsonClass
  * @param lastName The user last name.
  * @param userName The user username.
  * @param email The user email.
- * @param contacts The list of user contacts.
+ * @param contacts The list of user contacts. Not returned to a User or a Guest for another account, as they have no access to  the contacts of the portal.
  * @param status The user status.
  * @param activationStatus The user activation status.
  * @param terminated The date when the user account was terminated.
  * @param department The user department.
- * @param groups The list of user groups.
- * @param location The user location.
- * @param notes The user notes.
+ * @param groups The list of user groups. Not returned to a User or a Guest for another account.
+ * @param location The user location. Not returned to a User or a Guest for another account.
+ * @param notes The user notes. Not returned to a User or a Guest for another account.
  * @param isAdmin Specifies if the user is an administrator or not.
  * @param isRoomAdmin Specifies if the user is a room administrator or not.
  * @param isLDAP Specifies if the LDAP settings are enabled for the user or not.
@@ -62,8 +62,8 @@ import com.squareup.moshi.JsonClass
  * @param isVisitor Specifies if the user is a portal visitor or not.
  * @param isCollaborator Specifies if the user is a portal collaborator or not.
  * @param cultureName The user culture code.
- * @param mobilePhone The user mobile phone number.
- * @param mobilePhoneActivationStatus The mobile phone activation status.
+ * @param mobilePhone The user mobile phone number. Not returned to a User or a Guest for another account.
+ * @param mobilePhoneActivationStatus The mobile phone activation status. For another account a User or a Guest always gets the default value,  as the phone itself is not returned to them.
  * @param isSSO Specifies if the SSO settings are enabled for the user or not.
  * @param theme The user theme settings.
  * @param quotaLimit The user quota limit.

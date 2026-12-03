@@ -4,7 +4,8 @@
 ## Properties
 | Name | Type | Description | Notes |
 | ------------ | ------------- | ------------- | ------------- |
-| **message** | **kotlin.String** |  |  [optional] |
+| **&#x60;field&#x60;** | **kotlin.String** | The field of the profile the provider refused, when the engine can tell. |  [optional] |
+| **message** | **kotlin.String** | Why the test failed. |  [optional] |
 
 
 

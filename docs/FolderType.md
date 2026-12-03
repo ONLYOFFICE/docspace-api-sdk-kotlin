@@ -74,5 +74,7 @@
 
     * `AiHub` (value: `41`)
 
+    * `PrivateRooms` (value: `42`)
+
 
 

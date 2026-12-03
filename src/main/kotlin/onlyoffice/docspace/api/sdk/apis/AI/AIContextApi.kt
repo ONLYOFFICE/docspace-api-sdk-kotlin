@@ -37,6 +37,8 @@ interface AIContextApi {
      *  - 401: Missing `asc_auth_key` cookie or `Authorization` header.
      *  - 403: AI is disabled for this portal, the caller is a guest, or the room named by `entityId` is one the caller cannot open. Relayed from the DocSpace AI service or the Files API.
      *  - 500: Unhandled failure. The reason is logged server-side and never echoed back.
+     *  - 502: The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read.
+     *  - 503: The DocSpace AI service or the Files API is unavailable; its status is relayed as it came.
      *
      * REST API Reference for aiContextGetContextFolders Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-context-get-context-folders/
@@ -56,6 +58,8 @@ interface AIContextApi {
      *  - 401: Missing `asc_auth_key` cookie or `Authorization` header.
      *  - 403: AI is disabled for this portal, the caller is a guest, or the room named by `entityId` is one the caller cannot open. Relayed from the DocSpace AI service or the Files API.
      *  - 500: Unhandled failure. The reason is logged server-side and never echoed back.
+     *  - 502: The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read.
+     *  - 503: The DocSpace AI service or the Files API is unavailable; its status is relayed as it came.
      *
      * REST API Reference for aiContextGetKnowledgeFolders Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-context-get-knowledge-folders/
@@ -77,6 +81,8 @@ interface AIContextApi {
      *  - 403: AI is disabled for this portal, the caller is a guest, or the room named by `entityId` is one the caller cannot open. Relayed from the DocSpace AI service or the Files API.
      *  - 404: The room is not an Instructions room the caller can read, or `skillId` is not one of its skills.
      *  - 500: Unhandled failure. The reason is logged server-side and never echoed back.
+     *  - 502: The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read.
+     *  - 503: The DocSpace AI service or the Files API is unavailable; its status is relayed as it came.
      *
      * REST API Reference for aiContextGetRoomSkill Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-context-get-room-skill/
@@ -101,6 +107,8 @@ interface AIContextApi {
      *  - 403: AI is disabled for this portal, the caller is a guest, or the room named by `entityId` is one the caller cannot open. Relayed from the DocSpace AI service or the Files API.
      *  - 404: The room is not an Instructions room the caller can read.
      *  - 500: Unhandled failure. The reason is logged server-side and never echoed back.
+     *  - 502: The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read.
+     *  - 503: The DocSpace AI service or the Files API is unavailable; its status is relayed as it came.
      *
      * REST API Reference for aiContextGetRoomSkills Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-context-get-room-skills/

@@ -5,9 +5,12 @@ All URIs are relative to *https://your-docspace.onlyoffice.com*
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
 | [**aiSettingsGet**](AISettingsApi.md#aiSettingsGet) | **GET** api/2.0/ai/config | Get AI settings |
+| [**aiSettingsGetDocumentAgent**](AISettingsApi.md#aiSettingsGetDocumentAgent) | **GET** api/2.0/ai/document-agent/settings | Get the document agent settings |
+| [**aiSettingsGetPluginAgent**](AISettingsApi.md#aiSettingsGetPluginAgent) | **GET** api/2.0/ai/plugin-agent | Get the availability of the plugin agent |
 | [**aiSettingsGetToolMode**](AISettingsApi.md#aiSettingsGetToolMode) | **GET** api/2.0/ai/config/tool-mode | Get the tool permission mode |
 | [**aiSettingsGetUser**](AISettingsApi.md#aiSettingsGetUser) | **GET** api/2.0/ai/config/user | Get user AI settings |
 | [**aiSettingsGetVectorization**](AISettingsApi.md#aiSettingsGetVectorization) | **GET** api/2.0/ai/config/vectorization | Get vectorization settings |
+| [**aiSettingsSetDocumentAgent**](AISettingsApi.md#aiSettingsSetDocumentAgent) | **PUT** api/2.0/ai/document-agent/settings | Set the document agent settings |
 | [**aiSettingsSetToolMode**](AISettingsApi.md#aiSettingsSetToolMode) | **PUT** api/2.0/ai/config/tool-mode | Set the tool permission mode |
 | [**aiSettingsSetUser**](AISettingsApi.md#aiSettingsSetUser) | **PUT** api/2.0/ai/config/user | Update user AI settings |
 | [**aiSettingsSetVectorization**](AISettingsApi.md#aiSettingsSetVectorization) | **PUT** api/2.0/ai/config/vectorization | Update vectorization settings |
@@ -48,6 +51,92 @@ val webService = apiClient.createWebservice(AISettingsApi::class.java)
 
 launch(Dispatchers.IO) {
     val result : AiSettingsWrapper = webService.aiSettingsGet()
+}
+```
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+<a id="aiSettingsGetDocumentAgent"></a>
+# **aiSettingsGetDocumentAgent**
+> AiSettingsGetDocumentAgent200Response aiSettingsGetDocumentAgent ()
+
+Returns the portal's document agent settings, as the Document Agent tab of the portal settings shows them: `enabled` (whether the `document_agent` tool is offered to the chat), `profileId` (the model profile its tasks run on, null for the chat's own model), `reasoning` (`default` for the model's own default, else `off`, `low`, `medium`, `high`, `max`), `maxToolCalls` and `maxFileBytes` (the limits of one task, at most the agent's own ceilings of 150 and 32 MiB), `taskLog` (whether every task leaves its full log as a file) and `taskLogFolderId` (where the logs go, null for next to the task's results). The settings are kept by the DocSpace AI service and proxied from it; a portal that never saved any gets the defaults, and a profile or a log folder that no longer exists comes back as null. Any member of the portal may read them, a guest may not.
+
+For more information, see [api.onlyoffice.com](https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-settings-get-document-agent/).
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**AiSettingsGetDocumentAgent200Response**](AiSettingsGetDocumentAgent200Response.md)
+
+### Authorization
+
+
+Configure bearerAuth:
+    ApiClient().setBearerToken("TOKEN")
+
+### Example
+```kotlin
+// Import classes:
+//import onlyoffice.docspace.api.sdk.*
+//import onlyoffice.docspace.api.sdk.infrastructure.*
+//import onlyoffice.docspace.api.sdk.models.*
+
+val apiClient = ApiClient()
+apiClient.setBearerToken("TOKEN")
+val webService = apiClient.createWebservice(AISettingsApi::class.java)
+
+launch(Dispatchers.IO) {
+    val result : AiSettingsGetDocumentAgent200Response = webService.aiSettingsGetDocumentAgent()
+}
+```
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+<a id="aiSettingsGetPluginAgent"></a>
+# **aiSettingsGetPluginAgent**
+> AiSettingsGetPluginAgent200Response aiSettingsGetPluginAgent ()
+
+Reports whether the calling user can have a plugin of the portal built in the chat: `available` is true when the installation configures a plugin agent with its plugin skill and the caller is the portal owner or a DocSpace admin, the same condition under which the chat offers the model its `plugin_agent` and `install_plugin` tools. No reason is given for a false: an installation without a plugin agent and a caller who may not use one answer alike. A client reads it before it offers to build a plugin.
+
+For more information, see [api.onlyoffice.com](https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-settings-get-plugin-agent/).
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**AiSettingsGetPluginAgent200Response**](AiSettingsGetPluginAgent200Response.md)
+
+### Authorization
+
+
+Configure bearerAuth:
+    ApiClient().setBearerToken("TOKEN")
+
+### Example
+```kotlin
+// Import classes:
+//import onlyoffice.docspace.api.sdk.*
+//import onlyoffice.docspace.api.sdk.infrastructure.*
+//import onlyoffice.docspace.api.sdk.models.*
+
+val apiClient = ApiClient()
+apiClient.setBearerToken("TOKEN")
+val webService = apiClient.createWebservice(AISettingsApi::class.java)
+
+launch(Dispatchers.IO) {
+    val result : AiSettingsGetPluginAgent200Response = webService.aiSettingsGetPluginAgent()
 }
 ```
 
@@ -186,6 +275,52 @@ launch(Dispatchers.IO) {
  - **Accept**: application/json
 
 
+<a id="aiSettingsSetDocumentAgent"></a>
+# **aiSettingsSetDocumentAgent**
+> AiSettingsSetDocumentAgent200Response aiSettingsSetDocumentAgent (kotlin.collections.Map<kotlin.String, kotlin.Any?> aiSettingsSetDocumentAgentRequest)
+
+Replaces the portal's document agent settings and returns the stored result. The whole object is required, every field as `GET api/2.0/ai/document-agent/settings` returns it; a limit above the agent's ceiling, an unknown reasoning level or a missing field is rejected rather than coerced. The DocSpace AI service stores them and checks the rest: the profile has to exist, and the log folder has to be a portal folder (not a third-party one, not in the trash) the caller may create files in. Only a portal administrator may write.
+
+For more information, see [api.onlyoffice.com](https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-settings-set-document-agent/).
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **aiSettingsSetDocumentAgentRequest** | [**kotlin.collections.Map&lt;kotlin.String, kotlin.Any?&gt;**](kotlin.Any.md)| The portal's document agent settings, every field required. Read the current one with `GET api/2.0/ai/document-agent/settings` and send it back changed. | |
+
+### Return type
+
+[**AiSettingsSetDocumentAgent200Response**](AiSettingsSetDocumentAgent200Response.md)
+
+### Authorization
+
+
+Configure bearerAuth:
+    ApiClient().setBearerToken("TOKEN")
+
+### Example
+```kotlin
+// Import classes:
+//import onlyoffice.docspace.api.sdk.*
+//import onlyoffice.docspace.api.sdk.infrastructure.*
+//import onlyoffice.docspace.api.sdk.models.*
+
+val apiClient = ApiClient()
+apiClient.setBearerToken("TOKEN")
+val webService = apiClient.createWebservice(AISettingsApi::class.java)
+val aiSettingsSetDocumentAgentRequest : kotlin.collections.Map<kotlin.String, kotlin.Any?> = Object // kotlin.collections.Map<kotlin.String, kotlin.Any?> | The portal's document agent settings, every field required. Read the current one with `GET api/2.0/ai/document-agent/settings` and send it back changed.
+
+launch(Dispatchers.IO) {
+    val result : AiSettingsSetDocumentAgent200Response = webService.aiSettingsSetDocumentAgent(aiSettingsSetDocumentAgentRequest)
+}
+```
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json, text/plain
+
+
 <a id="aiSettingsSetToolMode"></a>
 # **aiSettingsSetToolMode**
 > AiToolPermissionModeWrapper aiSettingsSetToolMode (kotlin.collections.Map<kotlin.String, kotlin.Any?> aiSettingsSetToolModeRequest)
@@ -229,7 +364,7 @@ launch(Dispatchers.IO) {
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: application/json, text/plain
 
 
 <a id="aiSettingsSetUser"></a>
@@ -275,7 +410,7 @@ launch(Dispatchers.IO) {
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: application/json, text/plain
 
 
 <a id="aiSettingsSetVectorization"></a>
@@ -321,5 +456,5 @@ launch(Dispatchers.IO) {
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: application/json, text/plain
 

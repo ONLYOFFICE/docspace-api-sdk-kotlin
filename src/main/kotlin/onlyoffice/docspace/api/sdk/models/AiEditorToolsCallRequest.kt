@@ -16,6 +16,7 @@
 
 package onlyoffice.docspace.api.sdk.models
 
+import onlyoffice.docspace.api.sdk.models.AiEditorToolsCallRequestKnowledgeRoomIdsInner
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -26,6 +27,7 @@ import com.squareup.moshi.JsonClass
  * @param name Name of the tool to run, as listed by the tools endpoint. A name that is unknown or excluded from the editor is rejected with 400.
  * @param arguments Arguments for the tool, shaped by that tool's own input schema. Treated as empty when it is not an object.
  * @param entityId Room the call is scoped to. Left out for a portal-wide call.
+ * @param knowledgeRoomIds Knowledge rooms the editor's chat has connected, the same ones it passed to the tools endpoint. They scope the knowledge search: without them that tool is not known here and its call is rejected with 400. Values that are not positive integer ids are skipped, duplicates count once, and only the first 20 are read.
  */
 
 
@@ -38,7 +40,10 @@ data class AiEditorToolsCallRequest (
     val arguments: kotlin.collections.Map<kotlin.String, kotlin.Any>? = null,
 
     @Json(name = "entityId")
-    val entityId: kotlin.String? = null
+    val entityId: kotlin.String? = null,
+
+    @Json(name = "knowledgeRoomIds")
+    val knowledgeRoomIds: kotlin.collections.List<AiEditorToolsCallRequestKnowledgeRoomIdsInner>? = null
 
 ) {
 

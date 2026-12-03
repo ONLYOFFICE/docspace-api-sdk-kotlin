@@ -47,6 +47,7 @@ import com.squareup.moshi.JsonClass
  * @param shared Whether at least one external link exists for the entry, whichever kind. It says nothing about accounts and  groups - those are counted by the flag for members below.
  * @param sharedForUser Whether at least one account or group has been given rights on the entry directly, as opposed to reaching it  through a link or through the room around it.
  * @param sharedExternal Whether one of the entry's links is open to people outside the portal, as opposed to a link that only its own  members can follow. This is the flag to watch when the concern is who can reach the content from outside.
+ * @param externalLinksCount For a private room or an item in one, read by the room owner or a room manager: how many external links are set  on this entry itself, not counting revoked or expired ones and links of the folders around it. A link that a gate  keeps closed (an archived room, the portal setting) still counts. The field is absent for every other reader and  entry.
  * @param parentShared Whether the entry is reachable because the room or folder around it is shared, rather than through rights of  its own. A copy or a move takes the entry out of that scope.
  * @param shortWebUrl A shortened address that opens the entry through the link it is being read with. It is an empty string  whenever no link applies, which is the usual case for a member browsing their own rooms.
  * @param created When the entry was created, written with the offset of the portal's time zone. For a file restored from an  older version this is still the moment the file first appeared.
@@ -140,6 +141,9 @@ data class FileDto (
 
     @Json(name = "sharedExternal")
     val sharedExternal: kotlin.Boolean? = null,
+
+    @Json(name = "externalLinksCount")
+    val externalLinksCount: kotlin.Int? = null,
 
     @Json(name = "parentShared")
     val parentShared: kotlin.Boolean? = null,
