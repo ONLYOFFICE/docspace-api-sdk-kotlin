@@ -164,7 +164,7 @@ launch(Dispatchers.IO) {
 # **getWebhookTriggers**
 > WebhookTriggerArrayWrapper getWebhookTriggers ()
 
-Returns the events that a webhook subscription can listen to. Any signed-in user can call it, including a  guest. The developer tools restriction does not apply here. The call is read-only. The list is the same for  every portal and has no paging. It shows user, group, file, folder, room, form, and agent events, in this  order. To build `triggers`, add the `id` values of the wanted events. The entry `*` has the value 0 and means  every event that the role of the creator allows. Use it alone. The `available` field shows whether your role  can subscribe to the event. The list also includes the events that your role cannot use. The portal refuses  such an event when you create or change a subscription.
+Returns the events that a webhook subscription can listen to. Any signed-in user can call it, including a guest.  The developer tools restriction does not apply here. The call is read-only. The list is the same for every  portal and has no paging. It shows user, group, file, folder, room, form, agent, skill set, and knowledge base  events, in this order. To build `triggers`, add the `id` values of the wanted events. The entry `*` has the  value 0 and means every event that the role of the creator allows. Use it alone. The `available` field shows  whether your role can subscribe to the event. The list also includes the events that your role cannot use. The  portal refuses such an event when you create or change a subscription.
 
 For more information, see [api.onlyoffice.com](https://api.onlyoffice.com/docspace/api-backend/usage-api/get-webhook-triggers/).
 

@@ -41,8 +41,8 @@ interface PrivacyRoomApi {
      *  - 401: Unauthorized
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for deleteKeys Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/delete-keys/
@@ -66,8 +66,8 @@ interface PrivacyRoomApi {
      *  - 401: Unauthorized
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for getRoomCandidateKeys Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/get-room-candidate-keys/
@@ -92,8 +92,8 @@ interface PrivacyRoomApi {
      *  - 401: Unauthorized
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for getRoomMissingFileKeys Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/get-room-missing-file-keys/
@@ -115,8 +115,8 @@ interface PrivacyRoomApi {
      *  - 401: Unauthorized
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for getUserKeys Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/get-user-keys/
@@ -139,8 +139,8 @@ interface PrivacyRoomApi {
      *  - 401: Unauthorized
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for getUserKeysForRoom Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/get-user-keys-for-room/
@@ -164,8 +164,8 @@ interface PrivacyRoomApi {
      *  - 401: Unauthorized
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for replaceKey Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/replace-key/
@@ -189,8 +189,8 @@ interface PrivacyRoomApi {
      *  - 401: Unauthorized
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for setKeys Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/set-keys/

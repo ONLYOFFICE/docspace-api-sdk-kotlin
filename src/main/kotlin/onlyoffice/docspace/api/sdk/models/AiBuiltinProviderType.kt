@@ -23,7 +23,7 @@ import com.squareup.moshi.JsonClass
 /**
  * The built-in AI provider types. `external` has no transport of its own: the requests go through a transport the embedding application supplies and are parsed with the provider named in `basedOn`.
  *
- * Values: anthropic,ollama,openai,openaicompatible,together,openrouter,genai,deepseek,xai,lmMinusStudio,mistral,groq,zhipu,stabilityai,gpt4all,onlyoffice,`external`
+ * Values: anthropic,ollama,openai,openaicompatible,together,openrouter,genai,deepseek,xai,lmMinusStudio,mistral,groq,zhipu,stabilityai,gpt4all,perplexity,onlyoffice,`external`
  */
 
 @JsonClass(generateAdapter = false)
@@ -73,6 +73,9 @@ enum class AiBuiltinProviderType(val value: kotlin.String) {
 
     @Json(name = "gpt4all")
     gpt4all("gpt4all"),
+
+    @Json(name = "perplexity")
+    perplexity("perplexity"),
 
     @Json(name = "onlyoffice")
     onlyoffice("onlyoffice"),

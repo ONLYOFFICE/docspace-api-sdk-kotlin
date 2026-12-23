@@ -49,8 +49,8 @@ interface RebrandingApi {
      *  - 401: Unauthorized
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for deleteAdditionalWhiteLabelSettings Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/delete-additional-white-label-settings/
@@ -71,8 +71,8 @@ interface RebrandingApi {
      *  - 401: Unauthorized
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for deleteCompanyWhiteLabelSettings Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/delete-company-white-label-settings/
@@ -92,8 +92,8 @@ interface RebrandingApi {
      *  - 401: Unauthorized
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for getAdditionalWhiteLabelSettings Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/get-additional-white-label-settings/
@@ -114,8 +114,8 @@ interface RebrandingApi {
      *  - 401: Unauthorized
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for getCompanyWhiteLabelSettings Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/get-company-white-label-settings/
@@ -136,8 +136,8 @@ interface RebrandingApi {
      *  - 401: Unauthorized
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for getEnableWhitelabel Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/get-enable-whitelabel/
@@ -159,8 +159,8 @@ interface RebrandingApi {
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
      *  - 400: Bad Request.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for getIsDefaultWhiteLabelLogoText Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/get-is-default-white-label-logo-text/
@@ -184,8 +184,8 @@ interface RebrandingApi {
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
      *  - 400: Bad Request.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for getIsDefaultWhiteLabelLogos Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/get-is-default-white-label-logos/
@@ -207,8 +207,8 @@ interface RebrandingApi {
      *  - 401: Unauthorized
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for getLicensorData Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/get-licensor-data/
@@ -230,8 +230,8 @@ interface RebrandingApi {
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
      *  - 400: Bad Request.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for getWhiteLabelLogoText Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/get-white-label-logo-text/
@@ -253,8 +253,8 @@ interface RebrandingApi {
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
      *  - 400: Bad Request.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for getWhiteLabelLogos Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/get-white-label-logos/
@@ -278,8 +278,8 @@ interface RebrandingApi {
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
      *  - 400: Bad Request.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for restoreWhiteLabelLogoText Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/restore-white-label-logo-text/
@@ -303,8 +303,8 @@ interface RebrandingApi {
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
      *  - 400: Bad Request.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for restoreWhiteLabelLogos Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/restore-white-label-logos/
@@ -329,8 +329,8 @@ interface RebrandingApi {
      *  - 401: Unauthorized
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for saveAdditionalWhiteLabelSettings Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/save-additional-white-label-settings/
@@ -354,8 +354,8 @@ interface RebrandingApi {
      *  - 401: Unauthorized
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for saveCompanyWhiteLabelSettings Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/save-company-white-label-settings/
@@ -379,8 +379,8 @@ interface RebrandingApi {
      *  - 401: Unauthorized
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for saveWhiteLabelLogoText Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/save-white-label-logo-text/
@@ -406,8 +406,8 @@ interface RebrandingApi {
      *  - 401: Unauthorized
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for saveWhiteLabelSettings Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/save-white-label-settings/
@@ -433,8 +433,8 @@ interface RebrandingApi {
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
      *  - 400: Bad Request.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for saveWhiteLabelSettingsFromFiles Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/save-white-label-settings-from-files/

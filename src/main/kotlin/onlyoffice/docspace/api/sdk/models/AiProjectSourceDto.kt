@@ -22,7 +22,7 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * A room linked to an AI project as its source.
+ * A room linked to an AI agent as its source.
  *
  * @param id ID of the room.
  * @param title Room title.

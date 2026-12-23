@@ -40,8 +40,8 @@ interface SMTPSettingsApi {
      *  - 401: Unauthorized
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for getSmtpOperationStatus Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/get-smtp-operation-status/
@@ -63,8 +63,8 @@ interface SMTPSettingsApi {
      *  - 401: Unauthorized
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for getSmtpSettings Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/get-smtp-settings/
@@ -86,8 +86,8 @@ interface SMTPSettingsApi {
      *  - 401: Unauthorized
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for resetSmtpSettings Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/reset-smtp-settings/
@@ -101,7 +101,7 @@ interface SMTPSettingsApi {
     /**
      * POST api/2.0/smtpsettings/smtp
      * Save SMTP settings
-     * Saves the SMTP settings of the portal and replaces the saved ones or the settings of the installation.  Requires the EditPortalSettings permission, which the portal owner and DocSpace admins have. Other callers  get 403. If the SMTP settings section is turned off for the portal, the call returns 402. The call changes  data. You can repeat it with the same body. The portal uses the new settings for its next email. The call does not  connect to `host` or check the settings. To check them, use `GET api/2.0/smtpsettings/smtp/test` after this  call. If `port` is omitted, the portal saves `25`. The call does not save `useNtlm`, so the portal never signs  in with NTLM. It returns the saved settings with an empty password. The call returns 400 if `host` or  `senderAddress` is empty, or `senderDisplayName` is missing. It also returns 400 if `enableAuth` is true and  `credentialsUserName` or `credentialsUserPassword` is empty. It also returns 400 if a text field is too long or  `port` is out of range. Nothing is saved after a 400. To return to the settings of the installation, use  `DELETE api/2.0/smtpsettings/smtp`.
+     * Saves the SMTP settings of the portal and replaces the saved ones or the settings of the installation.  Requires the EditPortalSettings permission, which the portal owner and DocSpace admins have. Other callers  get 403. If the SMTP settings section is turned off for the portal, the call returns 402. The call changes  data. You can repeat it with the same body. The portal uses the new settings for its next email. The call does not  connect to `host` or check the settings. To check them, use `GET api/2.0/smtpsettings/smtp/test` after this  call. If `port` is omitted, the portal saves `25`. If `enableAuth` is false, the portal saves `useNtlm` as false.  It returns the saved settings with an empty password. The call returns 400 if `host` or  `senderAddress` is empty, or `senderDisplayName` is missing. It also returns 400 if `enableAuth` is true and  `credentialsUserName` or `credentialsUserPassword` is empty. It also returns 400 if a text field is too long or  `port` is out of range. Nothing is saved after a 400. To return to the settings of the installation, use  `DELETE api/2.0/smtpsettings/smtp`.
      * Responses:
      *  - 200: The SMTP settings now stored for the portal, with an empty password
      *  - 400: The request body cannot be read, `host` or `senderAddress` is empty, `senderDisplayName` is missing, `enableAuth` is true without `credentialsUserName` or `credentialsUserPassword`, a text field is longer than 255 characters, or `port` is outside 1-65535
@@ -110,8 +110,8 @@ interface SMTPSettingsApi {
      *  - 401: Unauthorized
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for saveSmtpSettings Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/save-smtp-settings/
@@ -134,8 +134,8 @@ interface SMTPSettingsApi {
      *  - 401: Unauthorized
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for testSmtpSettings Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/test-smtp-settings/

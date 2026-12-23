@@ -25,13 +25,17 @@ import com.squareup.moshi.JsonClass
  * The theme settings request parameters.
  *
  * @param theme The portal theme settings type.
+ * @param pluginTheme The plugin theme to draw over `theme`, as the web client writes it: the plugin name and the key of one of its  themes joined by a colon.
  */
 
 
 data class DarkThemeSettingsRequestDto (
 
     @Json(name = "theme")
-    val theme: DarkThemeSettingsType
+    val theme: DarkThemeSettingsType,
+
+    @Json(name = "pluginTheme")
+    val pluginTheme: kotlin.String? = null
 
 ) {
 

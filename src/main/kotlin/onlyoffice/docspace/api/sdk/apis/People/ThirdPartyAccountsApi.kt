@@ -39,8 +39,8 @@ interface ThirdPartyAccountsApi {
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
      *  - 400: Bad Request.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for getThirdPartyAuthProviders Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/get-third-party-auth-providers/
@@ -58,16 +58,16 @@ interface ThirdPartyAccountsApi {
     /**
      * PUT api/2.0/people/thirdparty/linkaccount
      * Link a third-party account
-     * Links a third-party identity to the account of the caller. After this call, the account can sign in through  that provider. First, complete the sign-in that a URL of `GET api/2.0/people/thirdparty/providers` starts.  Then pass the `serializedProfile` that this sign-in returns. Any signed-in user can call it. If the portal  tariff does not include third-party sign-in, the call returns 403. A standalone installation always includes  it. The call changes data and returns no body. The call returns 400 if `serializedProfile` is empty, comes  from another portal, or is already linked to an account. So a repeated call returns 400. If the user  cancelled the sign-in at the provider, the call returns 200 and links nothing. To check the link, read  `linked` in `GET api/2.0/people/thirdparty/providers`. To delete a link, use  `DELETE api/2.0/people/thirdparty/unlinkaccount`.
+     * Links a third-party identity to the account of the caller. After this call, the account can sign in through  that provider. First, complete the sign-in that a URL of `GET api/2.0/people/thirdparty/providers` starts.  Then pass the `serializedProfile` that this sign-in returns. Any signed-in user can call it. If the portal  tariff does not include third-party sign-in, the call returns 403. A standalone installation always includes  it. The call changes data and returns no body. The call returns 400 if `serializedProfile` is empty, comes  from another portal, or is already linked to an account. It also returns 400 if the sign-in at the provider  ended with an error. So a repeated call returns 400. If the user  cancelled the sign-in at the provider, the call returns 200 and links nothing. To check the link, read  `linked` in `GET api/2.0/people/thirdparty/providers`. To delete a link, use  `DELETE api/2.0/people/thirdparty/unlinkaccount`.
      * Responses:
      *  - 200: The third-party identity is linked to the calling profile. No content is returned
-     *  - 400: The third-party identity is already linked to a portal profile, or `serializedProfile` is missing, empty or was issued by another portal
+     *  - 400: The third-party identity is already linked to a portal profile, `serializedProfile` is missing, empty or was issued by another portal, or the sign-in at the provider ended with an error
      *  - 403: The portal tariff does not include third-party authorization
      *  - 401: Unauthorized
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for linkThirdPartyAccount Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/link-third-party-account/
@@ -82,15 +82,16 @@ interface ThirdPartyAccountsApi {
     /**
      * POST api/2.0/people/thirdparty/signup
      * Sign up with a provider
-     * Creates an account from a third-party identity and accepts the invitation of `key`. So a person can join by  signing in with a provider instead of a password. Pass the `serializedProfile` that the provider sign-in  returns. Anyone can call it without signing in. Instead, the call needs the key of a valid invitation link. If  the link is invalid or expired, the call returns 403. The invitation link sets the user type of the new  account. The value of `employeeType` only selects the kind of link to check. The call changes data. If an  account already has this identity or its email, the call links the provider to that account. It then returns that  account and creates no second one. So a repeated call with a valid key returns the same profile and sends no  emails. If that account is not activated yet, the call returns 403. For a room invitation link, the call also  adds the account to the room. A repeat gives the account the room role of the link again. Each call with a room  link counts as one use of the link. So after the last allowed use of the link, a repeat returns 403. The call  returns 200 with an empty body if the user cancelled the sign-in. The body is also empty if the portal fails to  create the account. So check the body, not only the status. A `weixin` or `nextcloud` identity has no email. For  it, the portal generates an email, and the account stays in the `AutoGenerated` activation state. The call  returns 400 if `key` or `serializedProfile` is missing, or `serializedProfile` is from another portal.  Raises the `user.created` webhook only when the call creates a new account.
+     * Creates an account from a third-party identity and accepts the invitation of `key`. So a person can join by  signing in with a provider instead of a password. Pass the `serializedProfile` that the provider sign-in  returns. Anyone can call it without signing in. Instead, the call needs the key of a valid invitation link. If  the link is invalid or expired, the call returns 403. The invitation link sets the user type of the new  account. The value of `employeeType` only selects the kind of link to check. The call changes data. If an  account already has this identity or its email, the call links the provider to that account. It then returns  that account. It creates no second one. So a repeated call with a valid key returns the same profile and sends no  emails. If that account is not activated yet, the call returns 403. For a room invitation link, the call also  adds the account to the room. A repeat gives the account the room role of the link again. Each call with a room  link counts as one use of the link. So after the last allowed use of the link, a repeat returns 403. The call  returns 200 with an empty body if the user cancelled the sign-in. The body is also empty if the portal fails to  create the account. So check the body, not only the status. A `weixin` or `nextcloud` identity has no email. For  it, the portal generates an email. The account then stays in the `AutoGenerated` activation state. The call  returns 400 if `key` or `serializedProfile` is missing. A `serializedProfile` from another portal also returns 400. It also  returns 400 if the sign-in at the provider ended with an error. An identity without an email the portal can use  also returns 400. If the room of the invitation link has as many members as the plan allows, the call returns 402.  Raises the `user.created` webhook only when the call creates a new account.
      * Responses:
      *  - 200: The profile linked to the third-party identity, or an empty body when the authorization was cancelled or the profile could not be created
-     *  - 400: The request body cannot be read or has no `key` or `serializedProfile`, or `serializedProfile` is empty or was issued by another portal
+     *  - 400: The request body cannot be read or has no `key` or `serializedProfile`, `serializedProfile` is empty or was issued by another portal, the sign-in at the provider ended with an error, or the identity has no email the portal can use
+     *  - 402: The account joins a room through the invitation link, but the portal already has as many room members as its plan allows
      *  - 403: The invitation link is invalid, has expired or has no uses left, or the email already belongs to a profile that has not been activated yet
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for signupThirdPartyAccount Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/signup-third-party-account/
@@ -112,8 +113,8 @@ interface ThirdPartyAccountsApi {
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
      *  - 400: Bad Request.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for unlinkThirdPartyAccount Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/unlink-third-party-account/

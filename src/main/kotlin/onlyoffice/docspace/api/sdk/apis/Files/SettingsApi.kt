@@ -58,8 +58,8 @@ interface SettingsApi {
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
      *  - 400: Bad Request.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for changeAccessToThirdparty Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/change-access-to-thirdparty/
@@ -81,8 +81,8 @@ interface SettingsApi {
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
      *  - 400: Bad Request.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for changeAutomaticallyCleanUp Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/change-automatically-clean-up/
@@ -104,8 +104,8 @@ interface SettingsApi {
      *  - 401: Unauthorized
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for changeDefaultAccessRights Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/change-default-access-rights/
@@ -127,8 +127,8 @@ interface SettingsApi {
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
      *  - 400: Bad Request.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for changeDeleteConfirm Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/change-delete-confirm/
@@ -150,8 +150,8 @@ interface SettingsApi {
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
      *  - 400: Bad Request.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for changeDownloadZip Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/change-download-zip/
@@ -174,8 +174,8 @@ interface SettingsApi {
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
      *  - 400: Bad Request.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for changeExternalSharingSettings Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/change-external-sharing-settings/
@@ -190,16 +190,16 @@ interface SettingsApi {
     /**
      * PUT api/2.0/files/docservice
      * Set the document service address
-     * Changes the ONLYOFFICE Docs connection settings of the portal and checks them on the running Document Server.  An empty address deletes the portal's own value, and the deployment default applies again. The portal adds  `http://` to an address without a scheme. Requires the EditPortalSettings permission, which the portal owner  and DocSpace admins have. Other callers get 403. The call changes data, and you can repeat it with the same  body. The check calls the editor api script, the healthcheck, the converter, the command service, and the  document builder. If one fails, the portal restores all previous settings. Then the call fails. On success,  it returns what `GET api/2.0/files/docservice` returns without `version`. The call returns 400 if an address  cannot be parsed or is an absolute address with a query string. It also returns 400 for a secret without a  header. It also returns 400 for an `http` public address on a portal served over `https`.
+     * Changes the ONLYOFFICE Docs connection settings of the portal and checks them on the running Document Server.  An empty address deletes the portal's own value, and the deployment default applies again. The portal adds  `http://` to an address without a scheme. Requires the EditPortalSettings permission, which the portal owner  and DocSpace admins have. Other callers get 403. The call changes data. You can repeat it with the same  body. The check calls the editor api script, the healthcheck, the converter, the command service, and the  document builder. If one fails, the portal restores all previous settings. The call then returns 502. On success,  it returns what `GET api/2.0/files/docservice` returns without `version`. The call returns 400 if an address  cannot be parsed or is an absolute address with a query string. It also returns 400 for a secret without a  header. It also returns 400 for an `http` public address on a portal served over `https`.
      * Responses:
      *  - 200: The settings are stored and the Document Server answered the verification requests
      *  - 400: The request body cannot be read or has no `docServiceUrl`, an address cannot be parsed or carries a query string, the signature secret is sent without its header, or an http address is given for a portal served over https
      *  - 403: The caller is not the portal owner or a DocSpace administrator
+     *  - 502: The Document Server at the new addresses did not answer, answered with an error, or failed the converter, command service or document builder check; the previous settings are restored
      *  - 401: Unauthorized
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for checkDocServiceUrl Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/check-doc-service-url/
@@ -221,8 +221,8 @@ interface SettingsApi {
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
      *  - 400: Bad Request.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for displayFileExtension Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/display-file-extension/
@@ -244,8 +244,8 @@ interface SettingsApi {
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
      *  - 400: Bad Request.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for displayRecent Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/display-recent/
@@ -268,8 +268,8 @@ interface SettingsApi {
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
      *  - 400: Bad Request.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for externalShare Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/external-share/
@@ -292,8 +292,8 @@ interface SettingsApi {
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
      *  - 400: Bad Request.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for externalShareSocialMedia Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/external-share-social-media/
@@ -314,8 +314,8 @@ interface SettingsApi {
      *  - 401: Unauthorized
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for forcesave Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/forcesave/
@@ -335,8 +335,8 @@ interface SettingsApi {
      *  - 401: Unauthorized
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for getAutomaticallyCleanUp Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/get-automatically-clean-up/
@@ -357,8 +357,8 @@ interface SettingsApi {
      *  - 401: Unauthorized
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for getDefaultTemplates Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/get-default-templates/
@@ -378,8 +378,8 @@ interface SettingsApi {
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
      *  - 400: Bad Request.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for getDocServiceUrl Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/get-doc-service-url/
@@ -400,8 +400,8 @@ interface SettingsApi {
      *  - 401: Unauthorized
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for getFilesModule Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/get-files-module/
@@ -421,8 +421,8 @@ interface SettingsApi {
      *  - 401: The caller is neither signed in nor opening an external link
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for getFilesSettings Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/get-files-settings/
@@ -443,8 +443,8 @@ interface SettingsApi {
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
      *  - 400: Bad Request.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for hideConfirmCancelOperation Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/hide-confirm-cancel-operation/
@@ -466,8 +466,8 @@ interface SettingsApi {
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
      *  - 400: Bad Request.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for hideConfirmConvert Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/hide-confirm-convert/
@@ -489,8 +489,8 @@ interface SettingsApi {
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
      *  - 400: Bad Request.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for hideConfirmRoomLifetime Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/hide-confirm-room-lifetime/
@@ -512,8 +512,8 @@ interface SettingsApi {
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
      *  - 400: Bad Request.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for keepNewFileName Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/keep-new-file-name/
@@ -526,7 +526,7 @@ interface SettingsApi {
     suspend fun keepNewFileName(@Body settingsRequestDto: SettingsRequestDto? = null): Response<BooleanWrapper>
 
     /**
-     * PUT api/2.0/files/settings/external/private
+     * PUT api/2.0/files/settings/external/encrypted
      * Change the private room links setting
      * Turns external links of items in private rooms on or off for the whole portal. It returns the value that is now  stored. Requires a DocSpace admin. Other callers get 403. The call changes data, and you can repeat it with the  same body. This setting turns off only these links. While it is off, setting such a link returns 403 and a  stored one opens as an invalid link. The call deletes no link, so turning it on again serves the stored links as  before. To read the value, use the `privateRoomLinks` field of `GET api/2.0/files/settings`.
      * Responses:
@@ -536,8 +536,8 @@ interface SettingsApi {
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
      *  - 400: Bad Request.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for privateRoomLinks Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/private-room-links/
@@ -546,7 +546,7 @@ interface SettingsApi {
      * @param displayRequestDto  (optional)
      * @return [BooleanWrapper]
      */
-    @PUT("api/2.0/files/settings/external/private")
+    @PUT("api/2.0/files/settings/external/encrypted")
     suspend fun privateRoomLinks(@Body displayRequestDto: DisplayRequestDto? = null): Response<BooleanWrapper>
 
     /**
@@ -560,8 +560,8 @@ interface SettingsApi {
      *  - 401: Unauthorized
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for resetDefaultTemplate Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/reset-default-template/
@@ -583,8 +583,8 @@ interface SettingsApi {
      *  - 500: The settings store refused the save; the mode stored before stays, and a repeated call tries the save again
      *  - 401: Unauthorized
      *  - 429: Too Many Requests.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for setDeepLinkHandlingMode Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/set-deep-link-handling-mode/
@@ -599,17 +599,17 @@ interface SettingsApi {
     /**
      * PUT api/2.0/files/settings/defaulttemplate
      * Change the default template setting
-     * Makes a copy of an existing file the blank for new files of one extension. It returns all blanks after the  change. Requires the EditPortalSettings permission, which the portal owner and DocSpace admins have. Other  callers get 403. The call changes data. Later edits of the original file do not change the blank. The call  deletes the previous custom blank of that extension. So a repeated call makes a new copy and deletes the  previous one. If the extension is not in the built-in template set, the call changes nothing. If the caller  cannot copy the file, the call returns 403. The call returns 400 if `selectedFile` is neither a number nor a  string. It also returns 400 if the file extension is not exactly `fileExtension`, including case. If the file  does not exist, the call returns 404.
+     * Makes a copy of an existing file the blank for new files of one extension. It returns all blanks after the  change. Requires the EditPortalSettings permission, which the portal owner and DocSpace admins have. Other  callers get 403. The call changes data. Later edits of the original file do not change the blank. The call  deletes the previous custom blank of that extension. So a repeated call makes a new copy and deletes the  previous one. If the extension is not in the built-in template set, the call changes nothing. If the caller  cannot copy the file, the call returns 403. The call returns 400 if `selectedFile` is neither a number nor a  string. It also returns 400 for a number that is not a 32-bit integer. It also returns 400 if the file  extension is not exactly `fileExtension`, including case. If the file does not exist, the call returns 404.
      * Responses:
      *  - 200: The blank document configured for each supported extension after the change
-     *  - 400: The request body cannot be read or has no `selectedFile` or `fileExtension`, the file identifier is of an unsupported kind, or its extension is not the one requested
+     *  - 400: The request body cannot be read or has no `selectedFile` or `fileExtension`, the file identifier is of an unsupported kind or a number that is not a 32-bit integer, or its extension is not the one requested
      *  - 403: The caller has no portal-settings right, or may not copy the selected file
      *  - 404: The selected file does not exist
      *  - 401: Unauthorized
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for setDefaultTemplate Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/set-default-template/
@@ -631,8 +631,8 @@ interface SettingsApi {
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
      *  - 400: Bad Request.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for setOpenEditorInSameTab Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/set-open-editor-in-same-tab/
@@ -654,8 +654,8 @@ interface SettingsApi {
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
      *  - 400: Bad Request.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for setOrganizeRoomsGrouping Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/set-organize-rooms-grouping/
@@ -677,8 +677,8 @@ interface SettingsApi {
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
      *  - 400: Bad Request.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for showQuickActions Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/show-quick-actions/
@@ -699,8 +699,8 @@ interface SettingsApi {
      *  - 401: Unauthorized
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for storeForcesave Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/store-forcesave/
@@ -721,8 +721,8 @@ interface SettingsApi {
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
      *  - 400: Bad Request.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for storeOriginal Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/store-original/
@@ -744,8 +744,8 @@ interface SettingsApi {
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
      *  - 400: Bad Request.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for updateFileIfExist Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/update-file-if-exist/
@@ -768,8 +768,8 @@ interface SettingsApi {
      *  - 401: Unauthorized
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for uploadDefaultTemplate Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/upload-default-template/

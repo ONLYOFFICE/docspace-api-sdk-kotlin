@@ -55,6 +55,14 @@ object WebhookTriggers {
         "agent.created" to RoomPayload::class.java,
         "agent.updated" to RoomPayload::class.java,
         "agent.deleted" to RoomPayload::class.java,
+        "skillSet.created" to RoomPayload::class.java,
+        "skillSet.updated" to RoomPayload::class.java,
+        "skillSet.deleted" to RoomPayload::class.java,
+        "skillSet.copied" to RoomPayload::class.java,
+        "knowledgeBase.created" to RoomPayload::class.java,
+        "knowledgeBase.updated" to RoomPayload::class.java,
+        "knowledgeBase.deleted" to RoomPayload::class.java,
+        "knowledgeBase.copied" to RoomPayload::class.java,
     )
 
     /** The legacy catch-all: sent only when the server cannot read a stored payload; no typed body. */
@@ -104,6 +112,14 @@ object WebhookTriggers {
         "agent.created" to RoomDelivery::class.java,
         "agent.updated" to RoomDelivery::class.java,
         "agent.deleted" to RoomDelivery::class.java,
+        "skillSet.created" to RoomDelivery::class.java,
+        "skillSet.updated" to RoomDelivery::class.java,
+        "skillSet.deleted" to RoomDelivery::class.java,
+        "skillSet.copied" to RoomDelivery::class.java,
+        "knowledgeBase.created" to RoomDelivery::class.java,
+        "knowledgeBase.updated" to RoomDelivery::class.java,
+        "knowledgeBase.deleted" to RoomDelivery::class.java,
+        "knowledgeBase.copied" to RoomDelivery::class.java,
     )
 
     /** The delivery model of the trigger, or null when it has no typed body. */
@@ -253,4 +269,36 @@ fun WebhookRouter.onAgentUpdated(handler: (delivery: RoomDelivery) -> Unit): Web
 /** Registers a handler for `agent.deleted`; closing the result removes it. */
 fun WebhookRouter.onAgentDeleted(handler: (delivery: RoomDelivery) -> Unit): WebhookRegistration =
     on("agent.deleted", RoomDelivery::class.java, handler)
+
+/** Registers a handler for `skillSet.created`; closing the result removes it. */
+fun WebhookRouter.onSkillSetCreated(handler: (delivery: RoomDelivery) -> Unit): WebhookRegistration =
+    on("skillSet.created", RoomDelivery::class.java, handler)
+
+/** Registers a handler for `skillSet.updated`; closing the result removes it. */
+fun WebhookRouter.onSkillSetUpdated(handler: (delivery: RoomDelivery) -> Unit): WebhookRegistration =
+    on("skillSet.updated", RoomDelivery::class.java, handler)
+
+/** Registers a handler for `skillSet.deleted`; closing the result removes it. */
+fun WebhookRouter.onSkillSetDeleted(handler: (delivery: RoomDelivery) -> Unit): WebhookRegistration =
+    on("skillSet.deleted", RoomDelivery::class.java, handler)
+
+/** Registers a handler for `skillSet.copied`; closing the result removes it. */
+fun WebhookRouter.onSkillSetCopied(handler: (delivery: RoomDelivery) -> Unit): WebhookRegistration =
+    on("skillSet.copied", RoomDelivery::class.java, handler)
+
+/** Registers a handler for `knowledgeBase.created`; closing the result removes it. */
+fun WebhookRouter.onKnowledgeBaseCreated(handler: (delivery: RoomDelivery) -> Unit): WebhookRegistration =
+    on("knowledgeBase.created", RoomDelivery::class.java, handler)
+
+/** Registers a handler for `knowledgeBase.updated`; closing the result removes it. */
+fun WebhookRouter.onKnowledgeBaseUpdated(handler: (delivery: RoomDelivery) -> Unit): WebhookRegistration =
+    on("knowledgeBase.updated", RoomDelivery::class.java, handler)
+
+/** Registers a handler for `knowledgeBase.deleted`; closing the result removes it. */
+fun WebhookRouter.onKnowledgeBaseDeleted(handler: (delivery: RoomDelivery) -> Unit): WebhookRegistration =
+    on("knowledgeBase.deleted", RoomDelivery::class.java, handler)
+
+/** Registers a handler for `knowledgeBase.copied`; closing the result removes it. */
+fun WebhookRouter.onKnowledgeBaseCopied(handler: (delivery: RoomDelivery) -> Unit): WebhookRegistration =
+    on("knowledgeBase.copied", RoomDelivery::class.java, handler)
 

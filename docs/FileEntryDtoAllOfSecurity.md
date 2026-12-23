@@ -51,6 +51,7 @@
 | **analyzeResponses** | **kotlin.Boolean** |  |  [optional] |
 | **canUseAi** | **kotlin.Boolean** |  |  [optional] |
 | **historyExport** | **kotlin.Boolean** |  |  [optional] |
+| **createKnowledgeBase** | **kotlin.Boolean** |  |  [optional] |
 
 
 

@@ -22,10 +22,10 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * The sources of an AI project: the Instructions and Knowledge rooms linked to it.
+ * The sources of an AI agent: the skill sets and knowledge bases linked to it.
  *
- * @param instructionsRooms Linked Instructions rooms, sorted by title.
- * @param knowledgeRooms Linked Knowledge rooms, sorted by title.
+ * @param instructionsRooms Linked skill sets, sorted by title.
+ * @param knowledgeRooms Linked knowledge bases, sorted by title.
  */
 
 

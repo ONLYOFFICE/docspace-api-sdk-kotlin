@@ -14,8 +14,6 @@
 | **timeBound** | [**TimeBoundDto**](TimeBoundDto.md) | The period the price is effective in. |  [optional] |
 | **status** | [**PriceStatus**](PriceStatus.md) | The price status. |  [optional] |
 | **created** | [**java.time.OffsetDateTime**](java.time.OffsetDateTime.md) | The date and time when the price was created. |  [optional] |
-| **discountCategoryId** | **kotlin.Int** | The discount category ID. |  [optional] |
-| **discountCategory** | [**DiscountCategoryDto**](DiscountCategoryDto.md) | The discount category. |  [optional] |
 
 
 

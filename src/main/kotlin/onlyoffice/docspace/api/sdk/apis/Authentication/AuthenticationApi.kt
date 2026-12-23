@@ -37,17 +37,17 @@ interface AuthenticationApi {
     /**
      * POST api/2.0/authentication
      * Authenticate a user
-     * Signs a user in to the current portal and returns an authentication token. If the user has a second factor, the  call returns what that factor needs instead. Send `userName` with `password` or `passwordHash`, a confirmation  link in `confirmData`, or a third-party account. Anyone can call it without signing in. The call changes data.  Each successful call opens a new session. You can repeat it with the same password or third-party account. After  a sign-in with a `confirmData` link, a repeated call with this link returns 404. A new `culture` also becomes  the user's language. With SMS codes on, the answer has `sms` and no `token`. Without an activated phone number,  `confirmUrl` holds a phone activation link for `POST api/2.0/authentication/setphone`. Otherwise the call sends  an SMS code. It sends none while an earlier code is still valid. With an authenticator app on, the answer has  `tfa` and no `token`. Before the app is connected, the answer also has its setup key in `tfaKey`. To finish such  a sign-in, send the code to `POST api/2.0/authentication/{code}`. The call returns 401 for a wrong password, an  unknown user, or a rejected third-party account. It also returns 401 if the portal does not allow third-party  sign-in. A rejected `confirmData` key or its unknown user returns 404. The call returns 403 for a disabled user,  a wrong CAPTCHA, or too many failed attempts. Failed attempts count per user name and IP address. During a  block, a solved CAPTCHA in `recaptchaResponse` lets the call through. The portal's login settings set the  attempt limit and the block time. If `confirmData.email` is not an email address, the call returns 400.
+     * Signs a user in to the current portal and returns an authentication token. If the user has a second factor, the  call returns what that factor needs instead. Send `userName` with `password` or `passwordHash`, a confirmation  link in `confirmData`, or a third-party account. Anyone can call it without signing in. The call changes data.  Each successful call opens a new session. You can repeat it with the same password or third-party account. After  a sign-in with a `confirmData` link, a repeated call with this link returns 404. A new `culture` also becomes  the user's language. With SMS codes on, the answer has `sms` and no `token`. Without an activated phone number,  `confirmUrl` holds a phone activation link for `POST api/2.0/authentication/setphone`. Otherwise the call sends  an SMS code. It sends none while an earlier code is still valid. After too many codes for the number, the call  returns 403. With an authenticator app on, the answer has  `tfa` and no `token`. Before the app is connected, the answer also has its setup key in `tfaKey`. To finish such  a sign-in, send the code to `POST api/2.0/authentication/{code}`. The call returns 401 for a wrong password, an  unknown user, or a rejected third-party account. It also returns 401 if the portal does not allow third-party  sign-in. A rejected `confirmData` key or its unknown user returns 404. The call returns 403 for a disabled user,  a wrong CAPTCHA, or too many failed attempts. Failed attempts count per user name and IP address. During a  block, a solved CAPTCHA in `recaptchaResponse` lets the call through. The portal's login settings set the  attempt limit and the block time. If `confirmData.email` is not an email address, the call returns 400.
      * Responses:
      *  - 200: The authentication token, or the second factor that has to be passed before a token is issued
      *  - 400: The request body could not be validated, for example `confirmData.email` is not an email address
      *  - 401: The password, the confirmation key or the third-party profile was rejected, or third-party sign-in is not allowed for this portal
-     *  - 403: The user is disabled, or too many failed attempts and CAPTCHA failures have blocked further sign-ins for these credentials
+     *  - 403: The user is disabled, too many failed attempts and CAPTCHA failures have blocked further sign-ins for these credentials, or too many SMS codes were sent to the phone number of the user
      *  - 404: No user of this portal matches the credentials in the request body
      *  - 429: The portal rate limiter rejected the call - retry after the interval in the `Retry-After` header
      *  - 500: Internal Server Error.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for authenticateMe Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/authenticate-me/
@@ -71,8 +71,8 @@ interface AuthenticationApi {
      *  - 404: No user of this portal matches the credentials in the request body
      *  - 429: The portal rate limiter rejected the call - retry after the interval in the `Retry-After` header
      *  - 500: Internal Server Error.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for authenticateMeFromBodyWithCode Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/authenticate-me-from-body-with-code/
@@ -95,8 +95,8 @@ interface AuthenticationApi {
      *  - 403: The portal's IP restrictions do not allow this address to check an invitation link
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for checkConfirm Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/check-confirm/
@@ -116,8 +116,8 @@ interface AuthenticationApi {
      *  - 200: `true` when the request carries a valid token or cookie of an active portal user, `false` in every other case
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for getIsAuthentificated Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/get-is-authentificated/
@@ -136,8 +136,8 @@ interface AuthenticationApi {
      *  - 200: The single logout URL to open when the user signed in through SSO, or an empty result when no further action is needed
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for logout Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/logout/
@@ -151,17 +151,18 @@ interface AuthenticationApi {
     /**
      * POST api/2.0/authentication/setphone
      * Set a mobile phone
-     * Saves the phone number of a user and sends an SMS code to it. Use it when `POST api/2.0/authentication`  returns `sms` with a phone activation link in `confirmUrl`. Sign the request with the confirmation token from  that link. An anonymous call or an invalid or expired link returns 401. An authentication token alone returns  403. The call changes data. It saves the number as not activated. The number becomes activated when  `POST api/2.0/authentication/{code}` accepts a code sent to it. If a code sent to this number is still valid,  the call sends no new SMS. You can repeat it to change a number that is not activated yet. The answer has no  token. To send another code, use `POST api/2.0/authentication/sendsms`. The call cannot change an activated  number. If SMS codes are on for the user but the portal cannot send them, the call returns 405. It still saves  the number but sends no SMS.
+     * Saves the phone number of a user and sends an SMS code to it. Use it when `POST api/2.0/authentication`  returns `sms` with a phone activation link in `confirmUrl`. Sign the request with the confirmation token from  that link. An anonymous call or an invalid or expired link returns 401. An authentication token alone returns  403. The call changes data. It saves the number as not activated. The number becomes activated when  `POST api/2.0/authentication/{code}` accepts a code sent to it. If a code sent to this number is still valid,  the call sends no new SMS. You can repeat it to change a number that is not activated yet. The answer has no  token. To send another code, use `POST api/2.0/authentication/sendsms`. If the number of the account is already  activated, the call returns 409 and changes nothing. A number without digits returns 400. If SMS codes are on  for the user but the portal cannot send them, the call returns 405. It still saves the number but sends no  SMS.
      * Responses:
      *  - 200: The masked phone number the code was sent to and the moment that code expires - no authentication token yet
+     *  - 400: The phone number has no digits
      *  - 401: The request carries no confirmation token from a phone activation link, or the link is invalid or expired
      *  - 403: The request is signed with an authentication token instead of the phone activation link
      *  - 405: SMS two-factor is switched on for the user but the portal cannot send SMS codes, for example because its plan does not include them; the number is stored and no code is sent
+     *  - 409: The phone number of the account is already activated and cannot be replaced
      *  - 429: Too Many Requests.
      *  - 500: Internal Server Error.
-     *  - 400: Bad Request.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for saveMobilePhone Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/save-mobile-phone/
@@ -181,13 +182,13 @@ interface AuthenticationApi {
      *  - 200: The masked phone number the code was sent to and the moment that code expires - no authentication token yet
      *  - 400: The request body could not be validated, for example `confirmData.email` is not an email address
      *  - 401: The password, the confirmation key or the third-party profile was rejected
-     *  - 403: The user is disabled, or too many failed attempts have blocked further sign-ins for these credentials
+     *  - 403: The user is disabled, too many failed attempts have blocked further sign-ins for these credentials, or the phone number has been sent too many SMS codes
      *  - 404: No user of this portal matches the credentials in the request body
      *  - 405: SMS two-factor is not available on the portal or not required for this user, so there is no code to send
      *  - 429: The portal rate limiter rejected the call - retry after the interval in the `Retry-After` header
      *  - 500: Internal Server Error.
-     *  - 502: Bad Gateway. Returned by the reverse proxy, response body may be HTML and not JSON.
-     *  - 503: Service Unavailable. Returned by the reverse proxy, response body may be HTML and not JSON.
+     *  - 502: Bad Gateway. Returned by the server when a service it depends on fails, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
+     *  - 503: Service Unavailable. Returned by the server, with a Retry-After header, when another request holds the same data, or by the reverse proxy; a response from the proxy may have an HTML body and not JSON.
      *
      * REST API Reference for sendSmsCode Operation
      * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/send-sms-code/

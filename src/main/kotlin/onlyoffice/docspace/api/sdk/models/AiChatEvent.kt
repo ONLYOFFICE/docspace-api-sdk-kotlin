@@ -27,10 +27,12 @@ import com.squareup.moshi.JsonClass
  * @param type Emitted once per `sendWithStream` call, immediately after the user message has been persisted by storage and before the assistant stream starts. Carries the storage-assigned `id` and `createdAt`. The UI uses it to render the user bubble — no client-side optimistic placeholder is needed, which keeps the runtime tree free of phantom nodes from index-fallback ids.
  * @param message The message the event is about, in the state it has reached.
  * @param messageId The storage identifier of that message.
+ * @param clientMessageId Client `id` of a queued message (see `QueuedMessages`) that was stored: the consumer takes it out of its queue and shows it in the thread. Absent for the round's own `userMessage`.
  * @param idx The zero-based position of the pending tool call within the message.
  * @param threadId The thread the event belongs to.
  * @param autoAllow The tool runs without asking the user, as the user's tool permission mode decides: under `ask` never - the always-allow list, `requireApproval` and the annotations are all ignored; under `auto` a tool on the always-allow list, one with `requireApproval: false`, or one annotated `readOnlyHint: true` or `destructiveHint: false`; under `allow` every tool.
  * @param serverExecuted The tool is run by the service itself: the client must not run it, only ask for approval (unless `autoAllow`) and approve or deny the call - an approval needs no `result`.
+ * @param hostCall Set for the call a round was opened with through `SendStreamInput.seedCall`: no tool list names it, so the consumer runs the host's own function for it, without an approval dialog or tool middleware.
  * @param title The generated thread title.
  * @param profileId The profile that generated the title, when one was used.
  */
@@ -47,6 +49,9 @@ data class AiChatEvent (
     @Json(name = "messageId")
     val messageId: kotlin.String? = null,
 
+    @Json(name = "clientMessageId")
+    val clientMessageId: kotlin.String? = null,
+
     @Json(name = "idx")
     val idx: java.math.BigDecimal? = null,
 
@@ -58,6 +63,9 @@ data class AiChatEvent (
 
     @Json(name = "serverExecuted")
     val serverExecuted: kotlin.Boolean? = null,
+
+    @Json(name = "hostCall")
+    val hostCall: kotlin.Boolean? = null,
 
     @Json(name = "title")
     val title: kotlin.String? = null,

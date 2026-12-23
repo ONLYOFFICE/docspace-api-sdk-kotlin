@@ -21,28 +21,16 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * Represents a discount category applied to the price.
+ * The request parameters for checking domain names.
  *
- * @param id The discount category unique identifier.
- * @param valueDiscount The discount value.
- * @param description The discount category description.
- * @param created The date and time when the discount category was created.
+ * @param hostName The host name.
  */
 
 
-data class DiscountCategoryDto (
+data class DomainModel (
 
-    @Json(name = "id")
-    val id: kotlin.Int? = null,
-
-    @Json(name = "valueDiscount")
-    val valueDiscount: kotlin.Double? = null,
-
-    @Json(name = "description")
-    val description: kotlin.String? = null,
-
-    @Json(name = "created")
-    val created: java.time.OffsetDateTime? = null
+    @Json(name = "hostName")
+    val hostName: kotlin.String? = null
 
 ) {
 

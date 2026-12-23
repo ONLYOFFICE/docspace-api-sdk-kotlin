@@ -16,6 +16,7 @@
 
 package onlyoffice.docspace.api.sdk.models
 
+import onlyoffice.docspace.api.sdk.models.AiSummaryDto
 import onlyoffice.docspace.api.sdk.models.ApiDateTime
 import onlyoffice.docspace.api.sdk.models.ChatSettingsDto
 import onlyoffice.docspace.api.sdk.models.EmployeeDto
@@ -29,6 +30,7 @@ import onlyoffice.docspace.api.sdk.models.LogoDto
 import onlyoffice.docspace.api.sdk.models.MetadataMatchDto
 import onlyoffice.docspace.api.sdk.models.RoomDataLifetimeDto
 import onlyoffice.docspace.api.sdk.models.RoomType
+import onlyoffice.docspace.api.sdk.models.VectorizationStatus
 import onlyoffice.docspace.api.sdk.models.WatermarkDto
 
 import com.squareup.moshi.Json
@@ -106,6 +108,8 @@ import com.squareup.moshi.JsonClass
  * @param sendFormToExternalDB Whether the answers collected in this form-filling room are also pushed into the external database configured  for the portal. Filled in for form-filling rooms only.
  * @param originalFormId The form the completed copies in this folder were filled from, taken from the copy submitted last. Null while  the folder holds no completed copy, and for every folder that does not collect them.
  * @param linkedProjectsCount How many AI projects use the room as a source. Every project the room is linked to is counted, the ones the  caller may not read included, so the number can be higher than the list of `GET  api/2.0/files/rooms/{id}/projects` is long. 0 means that no project uses the room. Filled in for a Knowledge  and an Instructions room only: null for every other room type, an AI project included, and for a folder that  is not a room.
+ * @param vectorizationStatus How far the indexing of a Knowledge room's files for AI search has got, taken over all of them: `Failed` when  the indexing of any file failed, otherwise `InProgress` while any file is still being indexed, otherwise  `Completed`. It is the `vectorizationStatus` of the files in the room as `GET api/2.0/files/{folderId}`  returns them, so a file whose indexing stopped without an answer counts as `InProgress`. Null for a Knowledge  room that holds no file queued for indexing, for every other room type and for a folder that is not a room.
+ * @param aiSummary The chat model and the linked Instructions and Knowledge rooms of an AI project. Filled in for an AI project  only: null for every other room type and for a folder that is not a room.
  */
 
 
@@ -317,7 +321,13 @@ data class FolderDto (
     val originalFormId: kotlin.Int? = null,
 
     @Json(name = "linkedProjectsCount")
-    val linkedProjectsCount: kotlin.Int? = null
+    val linkedProjectsCount: kotlin.Int? = null,
+
+    @Json(name = "vectorizationStatus")
+    val vectorizationStatus: VectorizationStatus? = null,
+
+    @Json(name = "aiSummary")
+    val aiSummary: AiSummaryDto? = null
 
 ) {
 

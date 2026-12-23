@@ -70,6 +70,7 @@ import com.squareup.moshi.JsonClass
  * @param analyzeResponses 
  * @param canUseAi 
  * @param historyExport 
+ * @param createKnowledgeBase 
  */
 
 
@@ -214,7 +215,10 @@ data class FileEntryDtoAllOfSecurity (
     val canUseAi: kotlin.Boolean? = null,
 
     @Json(name = "HistoryExport")
-    val historyExport: kotlin.Boolean? = null
+    val historyExport: kotlin.Boolean? = null,
+
+    @Json(name = "CreateKnowledgeBase")
+    val createKnowledgeBase: kotlin.Boolean? = null
 
 ) {
 

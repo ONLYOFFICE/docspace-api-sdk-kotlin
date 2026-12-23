@@ -21,7 +21,7 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * A skill of an Instructions room: a Markdown file in the room root with a YAML frontmatter.
+ * A skill of a skill set: a Markdown file in the room root with a YAML frontmatter.
  *
  * @param id ID of the skill file.
  * @param name Skill name from the frontmatter.

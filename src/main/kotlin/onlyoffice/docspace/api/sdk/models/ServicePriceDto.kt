@@ -16,7 +16,6 @@
 
 package onlyoffice.docspace.api.sdk.models
 
-import onlyoffice.docspace.api.sdk.models.DiscountCategoryDto
 import onlyoffice.docspace.api.sdk.models.PriceStatus
 import onlyoffice.docspace.api.sdk.models.PriceTimeUnit
 import onlyoffice.docspace.api.sdk.models.TimeBoundDto
@@ -37,8 +36,6 @@ import com.squareup.moshi.JsonClass
  * @param timeBound The period the price is effective in.
  * @param status The price status.
  * @param created The date and time when the price was created.
- * @param discountCategoryId The discount category ID.
- * @param discountCategory The discount category.
  */
 
 
@@ -72,13 +69,7 @@ data class ServicePriceDto (
     val status: PriceStatus? = null,
 
     @Json(name = "created")
-    val created: java.time.OffsetDateTime? = null,
-
-    @Json(name = "discountCategoryId")
-    val discountCategoryId: kotlin.Int? = null,
-
-    @Json(name = "discountCategory")
-    val discountCategory: DiscountCategoryDto? = null
+    val created: java.time.OffsetDateTime? = null
 
 ) {
 

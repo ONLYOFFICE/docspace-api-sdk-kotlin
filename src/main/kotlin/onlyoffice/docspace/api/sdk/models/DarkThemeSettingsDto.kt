@@ -25,6 +25,7 @@ import com.squareup.moshi.JsonClass
  * The interface theme the calling account has chosen.
  *
  * @param theme The theme type.
+ * @param pluginTheme The plugin theme drawn over `theme`, as the web client writes it: the plugin name and the key of one of its  themes joined by a colon. Null when the account uses `theme` alone.
  * @param lastModified The last modified date.
  */
 
@@ -33,6 +34,9 @@ data class DarkThemeSettingsDto (
 
     @Json(name = "theme")
     val theme: DarkThemeSettingsType? = null,
+
+    @Json(name = "pluginTheme")
+    val pluginTheme: kotlin.String? = null,
 
     @Json(name = "lastModified")
     val lastModified: java.time.OffsetDateTime? = null

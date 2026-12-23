@@ -21,9 +21,9 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * Rooms to link to the AI project.
+ * Rooms to link to the AI agent.
  *
- * @param roomIds IDs of the Instructions and Knowledge rooms to link. Each must be an active room the caller can read; rooms already linked are skipped.
+ * @param roomIds IDs of the skill sets and knowledge bases to link. Each must be an active room the caller can read; rooms already linked are skipped.
  */
 
 

@@ -27,7 +27,8 @@ import com.squareup.moshi.JsonClass
  * @param title The title of the new file. The extension in it decides the format, and one of a known text, spreadsheet or  presentation format is rewritten to the DOCX, XLSX or PPTX of the portal unless `enableExternalExt` says  otherwise; a title with no extension gets DOCX added.
  * @param templateId 
  * @param enableExternalExt Whether the extension of the title is kept as it is: `true` stores the title verbatim, `false` rewrites a  known foreign format to the format the portal edits itself.
- * @param formId A template of the template gallery of the installation to copy, named by the identifier the gallery reports for  it; 0 means none.
+ * @param formUrl The absolute address of a template file of the template gallery of the installation. It comes from the  gallery's catalog, which names it when a template is picked there.
+ * @param formId Not used: the id of a template of the template gallery, which older versions took. A value other than 0  returns 400; send the address of the template file in `formUrl` instead.
  */
 
 
@@ -41,6 +42,9 @@ data class CreateFileRequest (
 
     @Json(name = "enableExternalExt")
     val enableExternalExt: kotlin.Boolean? = null,
+
+    @Json(name = "formUrl")
+    val formUrl: kotlin.String? = null,
 
     @Json(name = "formId")
     val formId: kotlin.Int? = null

@@ -26,7 +26,7 @@ import com.squareup.moshi.JsonClass
  * @param enabled Whether the payment method on file is charged automatically when the wallet balance runs low.
  * @param minBalance The balance below which a top-up is charged, in `currency`.
  * @param upToBalance The balance a top-up brings the wallet up to, in `currency`.
- * @param currency The three-letter ISO 4217 code both amounts are expressed in; it has to be the currency of the wallet.
+ * @param currency The three-letter ISO 4217 code both amounts are expressed in: a `currency` of `subAccounts` in  `GET api/2.0/portal/payment/customer/balance`, in the same letter case.
  * @param lowBalanceThreshold Accepted for compatibility with earlier clients and not read: the server keeps its own value.
  * @param lowBalanceNotified Accepted for compatibility with earlier clients and not read: the server keeps its own value.
  * @param lastModified Accepted for compatibility with earlier clients and not read: the server keeps its own value.

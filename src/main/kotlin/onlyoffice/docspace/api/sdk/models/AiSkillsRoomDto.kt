@@ -23,7 +23,7 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * An Instructions room with its skills.
+ * A skill set with its skills.
  *
  * @param id ID of the room.
  * @param title Room title.

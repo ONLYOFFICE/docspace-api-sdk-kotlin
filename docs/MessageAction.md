@@ -436,6 +436,22 @@
 
     * `PrivateLinkOpened` (value: `5166`)
 
+    * `SkillSetCreated` (value: `5167`)
+
+    * `SkillSetRenamed` (value: `5168`)
+
+    * `SkillSetDeleted` (value: `5169`)
+
+    * `KnowledgeBaseCreated` (value: `5170`)
+
+    * `KnowledgeBaseRenamed` (value: `5171`)
+
+    * `KnowledgeBaseDeleted` (value: `5172`)
+
+    * `SkillSetCopied` (value: `5173`)
+
+    * `KnowledgeBaseCopied` (value: `5174`)
+
     * `FileSavedButUserQuotaExceeded` (value: `5201`)
 
     * `FileNotSavedDueToUserQuota` (value: `5202`)

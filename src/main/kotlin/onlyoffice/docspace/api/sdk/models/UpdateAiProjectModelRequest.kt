@@ -21,9 +21,9 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * The AI model to set for the AI project.
+ * The AI model to set for the AI agent.
  *
- * @param profileId ID of the AI model profile that answers in the project's chat; take it from the `id` of a profile that `GET api/2.0/ai/profiles/list` returns.
+ * @param profileId ID of the AI model profile that answers in the agent's chat; take it from the `id` of a profile that `GET api/2.0/ai/profiles/list` returns.
  */
 
 

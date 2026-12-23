@@ -33,7 +33,7 @@ import com.squareup.moshi.JsonClass
  * The body of every delivery. `payload` is narrowed by `event.trigger` per x-docspace-trigger-payloads.
  *
  * @param event 
- * @param payload The user, group, file, folder, room, agent or form submission the event is about. Its schema follows from `event.trigger`: a user.* event carries a user, a file.* event a file, and so on.
+ * @param payload The user, group, file, folder, room, agent, skill set, knowledge base or form submission the event is about. Its schema follows from `event.trigger`: a user.* event carries a user, a file.* event a file, and so on.
  * @param webhook 
  */
 
@@ -43,7 +43,7 @@ data class WebhookEnvelope (
     @Json(name = "event")
     val event: WebhookEventInfo? = null,
 
-    /* The user, group, file, folder, room, agent or form submission the event is about. Its schema follows from `event.trigger`: a user.* event carries a user, a file.* event a file, and so on. */
+    /* The user, group, file, folder, room, agent, skill set, knowledge base or form submission the event is about. Its schema follows from `event.trigger`: a user.* event carries a user, a file.* event a file, and so on. */
     @Json(name = "payload")
     val payload: kotlin.Any? = null,
 

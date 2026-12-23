@@ -21,9 +21,9 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * Rooms to unlink from the AI project.
+ * Rooms to unlink from the AI agent.
  *
- * @param roomIds IDs of the rooms to unlink. IDs that are not linked to the project are ignored.
+ * @param roomIds IDs of the rooms to unlink. IDs that are not linked to the agent are ignored.
  */
 
 

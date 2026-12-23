@@ -69,6 +69,7 @@ import com.squareup.moshi.JsonClass
  * @param mobilePhoneActivationStatus The mobile phone activation status. For another account a User or a Guest always gets the default value,  as the phone itself is not returned to them.
  * @param isSSO Specifies if the SSO settings are enabled for the user or not.
  * @param theme The user theme settings.
+ * @param pluginTheme The plugin theme drawn over `theme`, as the web client writes it: the plugin name and the key of one of its  themes joined by a colon. Only `GET api/2.0/people/@self` fills it. Null in other answers and when the account uses `theme` alone.
  * @param quotaLimit The user quota limit.
  * @param usedSpace The portal used space of the user.
  * @param shared Specifies whether the group can be shared or not.
@@ -197,6 +198,9 @@ data class AccountEntryDto (
 
     @Json(name = "theme")
     val theme: DarkThemeSettingsType? = null,
+
+    @Json(name = "pluginTheme")
+    val pluginTheme: kotlin.String? = null,
 
     @Json(name = "quotaLimit")
     val quotaLimit: kotlin.Long? = null,
